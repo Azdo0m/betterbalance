@@ -8,7 +8,7 @@ Liste de travail (modifiable). Cocher `[x]` quand c'est fait.
 - [x] Données recopiées depuis 26.3 (loot tables), succès de recettes, échanges du bibliothécaire et houe en données
 - [ ] **Tester en jeu** (`runClient`) et vérifier les logs : erreurs de chargement de données (`Couldn't parse`, `Failed to load`), surtout les échanges du bibliothécaire (Mending → Solidité III) et la houe hydratée
 - [ ] Armure en Océanite sur les mobs bébés : la 26.3 ajoute une couche `humanoid_baby` à l'équipement (texture `textures/entity/equipment/humanoid_baby/oceanite.png` à créer, puis l'ajouter à `equipment/oceanite.json`)
-- [ ] Décider si on maintient encore la 1.21.11 ou si `mc-26.3` remplace `master`
+- [ ] Décider si on maintient encore la 1.21.11 ou si on la laisse sur `mc-1.21.11` sans la mettre à jour
 
 ## Priorité
 

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projet
 
-BetterBalance : mod **Fabric** pour **Minecraft 26.3** (branche `mc-26.3` ; la version 1.21.11 vit sur `master`). Java **25** obligatoire (Gradle compris : `JAVA_HOME=/usr/lib/jvm/java-25-openjdk`, Java 21 reste le défaut système). Minecraft n'est plus obfusqué depuis 26.1 : plugin `net.fabricmc.fabric-loom`, pas de mappings, `implementation` (pas `modImplementation`), noms Mojang. Versions dans `gradle.properties`. L'utilisateur parle français.
+BetterBalance : mod **Fabric** pour **Minecraft 26.3** (branche `mc-26.3` ; la version 1.21.11 vit sur la branche `mc-1.21.11`). Java **25** obligatoire, Gradle compris : `gradle/gradle-daemon-jvm.properties` (`toolchainVersion=25`) fait démarrer Gradle sous le JDK 25 installé même si Java 21 est le défaut système, donc `./gradlew` suffit. Minecraft n'est plus obfusqué depuis 26.1 : plugin `net.fabricmc.fabric-loom`, pas de mappings, `implementation` (pas `modImplementation`), noms Mojang. Versions dans `gradle.properties`. L'utilisateur parle français.
 
 ## Règle absolue
 
