@@ -20,6 +20,8 @@ public abstract class AnvilWitherMixin extends ItemCombinerMenu {
     @Shadow
     @Final
     private DataSlot cost;
+    @Shadow
+    private int repairItemCountCost;
     public AnvilWitherMixin() { super(null, 0, null, null, null); }
 
     @Inject(method = "createResult", at = @At("RETURN"))
@@ -37,6 +39,8 @@ public abstract class AnvilWitherMixin extends ItemCombinerMenu {
                     result.enchant(mending, 1);
                     this.resultSlots.setItem(0, result);
                     this.cost.set(40);
+                    // onTake() vide tout le slot de droite si ce compteur vaut 0 : on ne consomme qu'une étoile
+                    this.repairItemCountCost = 1;
 
                     this.broadcastChanges();
                 //}

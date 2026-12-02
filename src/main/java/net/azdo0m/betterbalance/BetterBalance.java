@@ -1,11 +1,13 @@
 package net.azdo0m.betterbalance;
 
 import net.azdo0m.betterbalance.block.ModBlock;
+import net.azdo0m.betterbalance.effects.ModEquipmentEffects;
 import net.azdo0m.betterbalance.item.ModArmor;
 import net.azdo0m.betterbalance.item.ModArmorMaterial;
 import net.azdo0m.betterbalance.item.ModItems;
 import net.azdo0m.betterbalance.itemgroup.ModItemsGroups;
 import net.azdo0m.betterbalance.item.ModOceanite;
+import net.azdo0m.betterbalance.loot.ModLootTableModifiers;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -31,5 +33,7 @@ public class BetterBalance implements ModInitializer {
 		ModItemsGroups.registerModItemsGroup();
 
 		ModOceanite.registerOceanite();
+		ModLootTableModifiers.registerModLootTableModifiers();
+		ModEquipmentEffects.registerModEquipmentEffects();
 	}
 }

@@ -31,7 +31,7 @@ public class LibrarianTradeMixin {
         if (EnchantmentHelper.getItemEnchantmentLevel(mending, resultStack) > 0) {
             var unbreaking = lookup.getOrThrow(Enchantments.UNBREAKING);
             ItemStack newBook = new ItemStack(Items.ENCHANTED_BOOK);
-            newBook.enchant(unbreaking, 2);
+            newBook.enchant(unbreaking, 3);
             ItemCost costA = offer.getItemCostA();
             Optional<ItemCost> costB = offer.getItemCostB();
 

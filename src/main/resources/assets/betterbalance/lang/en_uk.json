@@ -15,5 +15,17 @@
   "item.betterbalance.weapons-tools.oceanite_shovel": "Oceanite Shovel",
   "item.betterbalance.weapons-tools.oceanite_pickaxe": "Oceanite Pickaxe",
   "item.betterbalance.weapons-tools.oceanite_axe": "Oceanite Axe",
-  "item.betterbalance.weapons-tools.oceanite_hoe": "Oceanite Hoe"
+  "item.betterbalance.weapons-tools.oceanite_hoe": "Oceanite Hoe",
+
+  "item.betterbalance.oceanite_upgrade_smithing_template": "Smithing Template",
+  "item.betterbalance.oceanite_upgrade_smithing_template.new": "Oceanite Upgrade",
+  "item.betterbalance.smithing_template.oceanite_upgrade.applies_to": "Diamond Equipment",
+  "item.betterbalance.smithing_template.oceanite_upgrade.ingredients": "Oceanite Ingot",
+  "item.betterbalance.smithing_template.oceanite_upgrade.base_slot_description": "Add diamond armor, weapon, or tool",
+  "item.betterbalance.smithing_template.oceanite_upgrade.additions_slot_description": "Add Oceanite Ingot",
+
+  "tooltip.betterbalance.autosmelt": "Autosmelt",
+  "tooltip.betterbalance.drenching": "Drenching",
+  "tooltip.betterbalance.lava_swimming": "Lava Swimming",
+  "tooltip.betterbalance.full_set": "With full set:"
 }

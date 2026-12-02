@@ -6,7 +6,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.ChatFormatting;
+import net.minecraft.util.Util;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SmithingTemplateItem;
+import java.util.List;
 import java.util.function.Function;
 
 public class ModItems {
@@ -35,5 +41,35 @@ public class ModItems {
     //Item
     public static final Item OCEANITE_INGOT = register("oceanite_ingot", Item::new, new Item.Properties());
 
-}
 
+    // Smithing template (diamant -> Oceanite), meme fonctionnement que celui de netherite
+    public static final Item OCEANITE_UPGRADE_SMITHING_TEMPLATE = register(
+            "oceanite_upgrade_smithing_template",
+            properties -> new SmithingTemplateItem(
+                    templateText("applies_to", ChatFormatting.BLUE),
+                    templateText("ingredients", ChatFormatting.BLUE),
+                    templateText("base_slot_description", null),
+                    templateText("additions_slot_description", null),
+                    List.of(
+                            slotIcon("helmet"), slotIcon("sword"),
+                            slotIcon("chestplate"), slotIcon("pickaxe"),
+                            slotIcon("leggings"), slotIcon("axe"),
+                            slotIcon("boots"), slotIcon("hoe"),
+                            slotIcon("shovel"), slotIcon("spear")
+                    ),
+                    List.of(slotIcon("ingot")),
+                    properties
+            ),
+            new Item.Properties().rarity(Rarity.UNCOMMON)
+    );
+
+    private static Component templateText(String suffix, ChatFormatting color) {
+        Component text = Component.translatable(Util.makeDescriptionId("item",
+                Identifier.fromNamespaceAndPath(BetterBalance.MOD_ID, "smithing_template.oceanite_upgrade." + suffix)));
+        return color == null ? text : text.copy().withStyle(color);
+    }
+
+    private static Identifier slotIcon(String name) {
+        return Identifier.withDefaultNamespace("container/slot/" + name);
+    }
+}

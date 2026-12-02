@@ -22,7 +22,7 @@ public class ModArmorMaterial {
     }
 
     public static final int BASE_DURABILITY = 37;
-    public static final TagKey<Item> REPAIR_OCEANITE_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BetterBalance.MOD_ID, "repair_oceanite_armor"));
+    public static final TagKey<Item> REPAIR_OCEANITE_ARMOR = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(BetterBalance.MOD_ID, "repairs_oceanite_armor"));
     public static final ResourceKey<EquipmentAsset> OCEANITE_ARMOR_MATERIAL_KEY = ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath(BetterBalance.MOD_ID, "oceanite"));
 
     public static final ArmorMaterial OCEANITE = new ArmorMaterial(

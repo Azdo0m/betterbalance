@@ -19,6 +19,7 @@ public class ModItemsGroups {
         // INGREDIENTS
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.addAfter(Items.NETHERITE_INGOT, ModItems.OCEANITE_INGOT);
+            entries.addAfter(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, ModItems.OCEANITE_UPGRADE_SMITHING_TEMPLATE);
         });
 
         // COMBAT

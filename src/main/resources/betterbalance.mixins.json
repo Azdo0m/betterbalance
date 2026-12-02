@@ -21,7 +21,18 @@
 		"logic.LibrarianTradeMixin",
 		"logic.EnchantmentHelperMixin",
 		"logic.NetherWoodBurnMixin",
-		"logic.BeaconScreenMixin"
+		"logic.BeaconScreenMixin",
+
+		"effects.VirtualEnchantmentMixin",
+		"effects.ToolDropsMixin",
+		"effects.UnderwaterMiningMixin",
+		"effects.EquipmentDamageMixin",
+		"effects.FluidMovementMixin",
+		"effects.OceaniteSpearMixin",
+		"effects.OceaniteHoeMixin"
+	],
+	"client": [
+		"client.LavaFogMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -15,5 +15,17 @@
   "item.betterbalance.weapons-tools.oceanite_shovel": "Pelle en Oceanite",
   "item.betterbalance.weapons-tools.oceanite_pickaxe": "Pioche en Oceanite",
   "item.betterbalance.weapons-tools.oceanite_axe": "Hache en Oceanite",
-  "item.betterbalance.weapons-tools.oceanite_hoe": "Houe en Oceanite"
+  "item.betterbalance.weapons-tools.oceanite_hoe": "Houe en Oceanite",
+
+  "item.betterbalance.oceanite_upgrade_smithing_template": "Modèle de forge",
+  "item.betterbalance.oceanite_upgrade_smithing_template.new": "Amélioration en Oceanite",
+  "item.betterbalance.smithing_template.oceanite_upgrade.applies_to": "Équipement en diamant",
+  "item.betterbalance.smithing_template.oceanite_upgrade.ingredients": "Lingot d'Oceanite",
+  "item.betterbalance.smithing_template.oceanite_upgrade.base_slot_description": "Placez une pièce d'armure, une arme ou un outil en diamant",
+  "item.betterbalance.smithing_template.oceanite_upgrade.additions_slot_description": "Placez un lingot d'Oceanite",
+
+  "tooltip.betterbalance.autosmelt": "Fusion automatique",
+  "tooltip.betterbalance.drenching": "Détrempe",
+  "tooltip.betterbalance.lava_swimming": "Nage dans la lave",
+  "tooltip.betterbalance.full_set": "Armure complète :"
 }
