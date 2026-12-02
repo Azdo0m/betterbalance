@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -35,12 +36,12 @@ import java.util.List;
 public abstract class ToolDropsMixin {
 
     @ModifyReturnValue(
-            method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;)Ljava/util/List;",
+            method = "getDrops(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemInstance;)Ljava/util/List;",
             at = @At("RETURN"))
     private static List<ItemStack> betterbalance$transformDrops(List<ItemStack> drops, BlockState state, ServerLevel level,
                                                                 BlockPos pos, @Nullable BlockEntity blockEntity,
-                                                                @Nullable Entity entity, ItemStack tool) {
-        if (drops.isEmpty() || tool.isEmpty()) return drops;
+                                                                @Nullable Entity entity, ItemInstance toolInstance) {
+        if (drops.isEmpty() || !(toolInstance instanceof ItemStack tool) || tool.isEmpty()) return drops;
 
         boolean netherite = ModEquipment.is(tool, ModEquipment.NETHERITE_SMELTING_TOOLS);
         boolean oceaniteShovel = tool.is(ModOceanite.OCEANITE_SHOVEL);
@@ -82,7 +83,7 @@ public abstract class ToolDropsMixin {
         SingleRecipeInput input = new SingleRecipeInput(drop);
         return level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level)
                 .map(recipe -> {
-                    ItemStack smelted = recipe.value().assemble(input, level.registryAccess());
+                    ItemStack smelted = recipe.value().assemble(input);
                     if (smelted.isEmpty()) return drop;
                     // Un resultat par objet droppe : Fortune multiplie donc les lingots
                     return smelted.copyWithCount(Math.min(smelted.getCount() * drop.getCount(), smelted.getMaxStackSize()));

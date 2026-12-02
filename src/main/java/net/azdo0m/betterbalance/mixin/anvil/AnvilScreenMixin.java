@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(AnvilScreen.class)
 public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
     public AnvilScreenMixin() { super(null, null, null, null); }
-    @Redirect(method = "renderLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AnvilMenu;getCost()I"))
+    @Redirect(method = "extractLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AnvilMenu;getCost()I"))
     private int betterbalance$bypassLimitOnlyForRepairs(AnvilMenu menu) {
         int realCost = menu.getCost();
         var secondItem = menu.getSlot(1).getItem();
@@ -24,7 +24,7 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
         return realCost;
     }
 
-    @Redirect(method = "renderLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/chat/Component;translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;"))
+    @Redirect(method = "extractLabels", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/chat/Component;translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;"))
     private MutableComponent betterbalance$showRealNumber(String key, Object[] args) {
         int realCost = this.menu.getCost();
         var secondItem = this.menu.getSlot(1).getItem();

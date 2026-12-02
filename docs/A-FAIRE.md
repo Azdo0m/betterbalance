@@ -2,6 +2,14 @@
 
 Liste de travail (modifiable). Cocher `[x]` quand c'est fait.
 
+## Portage 26.3 (branche `mc-26.3`)
+
+- [x] Chaîne d'outils (Java 25, Loom 1.19, Loader 0.20.1, Fabric API 0.167.0+26.3, Gradle 9.8.2) et code Java
+- [x] Données recopiées depuis 26.3 (loot tables), succès de recettes, échanges du bibliothécaire et houe en données
+- [ ] **Tester en jeu** (`runClient`) et vérifier les logs : erreurs de chargement de données (`Couldn't parse`, `Failed to load`), surtout les échanges du bibliothécaire (Mending → Solidité III) et la houe hydratée
+- [ ] Armure en Océanite sur les mobs bébés : la 26.3 ajoute une couche `humanoid_baby` à l'équipement (texture `textures/entity/equipment/humanoid_baby/oceanite.png` à créer, puis l'ajouter à `equipment/oceanite.json`)
+- [ ] Décider si on maintient encore la 1.21.11 ou si `mc-26.3` remplace `master`
+
 ## Priorité
 
 - [x] Tester en jeu les ajouts du 2026-12-02 (outils/armes Océanite, modèle d'amélioration, effets Netherite/Océanite, infobulles, élytres)

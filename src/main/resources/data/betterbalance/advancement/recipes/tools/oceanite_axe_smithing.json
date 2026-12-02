@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "betterbalance:oceanite_axe_smithing"
+        "recipes": "betterbalance:oceanite_axe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

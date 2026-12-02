@@ -55,8 +55,8 @@ public final class VirtualEnchantments {
     }
 
     /** Niveau virtuel de cet enchantement sur cet objet (0 si aucun). */
-    public static int levelOf(ItemStack stack, Holder<Enchantment> enchantment) {
-        Map<ResourceKey<Enchantment>, Integer> virtual = BY_ITEM.get(stack.getItem());
+    public static int levelOf(Item item, Holder<Enchantment> enchantment) {
+        Map<ResourceKey<Enchantment>, Integer> virtual = BY_ITEM.get(item);
         if (virtual == null) return 0;
         for (var entry : virtual.entrySet()) {
             if (enchantment.is(entry.getKey())) return entry.getValue();

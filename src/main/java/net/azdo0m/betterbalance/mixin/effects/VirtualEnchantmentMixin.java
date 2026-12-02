@@ -7,6 +7,7 @@ import net.azdo0m.betterbalance.effects.VirtualEnchantments;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -20,8 +21,8 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class VirtualEnchantmentMixin {
 
     @ModifyReturnValue(method = "getItemEnchantmentLevel", at = @At("RETURN"))
-    private static int betterbalance$virtualLevel(int level, Holder<Enchantment> enchantment, ItemStack stack) {
-        return Math.max(level, VirtualEnchantments.levelOf(stack, enchantment));
+    private static int betterbalance$virtualLevel(int level, Holder<Enchantment> enchantment, ItemInstance item) {
+        return Math.max(level, VirtualEnchantments.levelOf(item.typeHolder().value(), enchantment));
     }
 
     // Effets d'attributs (Respiration, Agilite aquatique, Protection contre le feu...) et autres effets sans entite

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Projet
 
-BetterBalance : mod **Fabric** pour **Minecraft 1.21.11** (Java 21, mappings **officiels Mojang** via `loom.officialMojangMappings()` — donc noms `Level`, `ItemStack`, `BlockBehaviour`, pas Yarn). Versions dans `gradle.properties`. L'utilisateur parle français.
+BetterBalance : mod **Fabric** pour **Minecraft 26.3** (branche `mc-26.3` ; la version 1.21.11 vit sur `master`). Java **25** obligatoire (Gradle compris : `JAVA_HOME=/usr/lib/jvm/java-25-openjdk`, Java 21 reste le défaut système). Minecraft n'est plus obfusqué depuis 26.1 : plugin `net.fabricmc.fabric-loom`, pas de mappings, `implementation` (pas `modImplementation`), noms Mojang. Versions dans `gradle.properties`. L'utilisateur parle français.
 
 ## Règle absolue
 
@@ -21,7 +21,7 @@ BetterBalance : mod **Fabric** pour **Minecraft 1.21.11** (Java 21, mappings **o
 
 Deux moitiés indépendantes :
 
-1. **Rééquilibrages vanilla** = mixins dans `net.azdo0m.betterbalance.mixin.{anvil,entities,items,logic,blocks,effects,client}`. Chaque nouveau mixin doit être ajouté à `src/main/resources/betterbalance.mixins.json` : liste `mixins` (les anciens mixins d'écran `AnvilScreenMixin` / `BeaconScreenMixin` y sont aussi) ou liste `client` pour les classes client-only (`mixin.client`). `defaultRequire: 1` : une injection qui ne trouve pas sa cible fait planter le lancement, et la compilation ne le détecte pas (pas de validation des cibles avec les mappings Mojang) — vérifier les signatures avec `javap` sur le jar Minecraft mappé dans `.gradle/loom-cache/`. MixinExtras est disponible (`@ModifyReturnValue`, `@WrapOperation`, `@ModifyExpressionValue`, `@Local`). Convention : méthodes injectées préfixées `betterbalance$`, champs/méthodes ajoutés annotés `@Unique`.
+1. **Rééquilibrages vanilla** = mixins dans `net.azdo0m.betterbalance.mixin.{anvil,entities,items,logic,blocks,effects,client}`. Chaque nouveau mixin doit être ajouté à `src/main/resources/betterbalance.mixins.json` : liste `mixins` (les anciens mixins d'écran `AnvilScreenMixin` / `BeaconScreenMixin` y sont aussi) ou liste `client` pour les classes client-only (`mixin.client`). `defaultRequire: 1` : une injection qui ne trouve pas sa cible fait planter le lancement, et la compilation ne le détecte pas (pas de validation des cibles avec les mappings Mojang) — vérifier les signatures avec le `javap` de Java 25 sur `.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-*/26.3/*.jar`. MixinExtras est disponible (`@ModifyReturnValue`, `@WrapOperation`, `@ModifyExpressionValue`, `@Local`). Convention : méthodes injectées préfixées `betterbalance$`, champs/méthodes ajoutés annotés `@Unique`.
    - **Effets d'équipement Netherite/Océanite** (`effects/` + `mixin/effects/`) : `ModEquipment` liste les objets concernés et teste l'armure complète. Les bonus « intégrés » passent par `VirtualEnchantments` : l'objet se comporte comme s'il avait l'enchantement, au niveau **max(virtuel, réel), jamais additionné** (règle voulue par l'utilisateur). Ils ne sont pas stockés sur l'objet (pas de brillance, l'enclume ne les voit pas). Infobulles dans `EquipmentTooltips` (client) : **vanilla-like, concises et générales** (souhait de l'utilisateur, une version descriptive a été refusée) — lignes grises façon enchantement sous le nom, bonus d'armure complète façon section d'attributs. Le détail des effets est dans `docs/effets-equipement.md`, à tenir à jour quand un effet change.
 2. **Contenu Océanite** = registres statiques. Les objets sont créés dans des initialiseurs `static final` ; les méthodes `registerXxx()` appelées depuis `BetterBalance.onInitialize()` ne servent qu'à forcer le chargement des classes — toute nouvelle classe de registre doit y être appelée. Les blocs (`block/ModBlock`) enregistrent aussi leur `BlockItem`. `itemgroup/ModItemsGroups` place les objets dans les onglets créatifs vanilla.
 
@@ -32,3 +32,13 @@ Ressources :
 - Textures d'items à la résolution vanilla (16×16, 32×32 pour la lance en main), pas agrandies. Modèles d'outils/armes : parent `minecraft:item/handheld` ; la lance suit le schéma vanilla (icône + modèle `spear_in_hand` choisi par `display_context`).
 - Ajouts de butin aux coffres vanilla (sans remplacer la table) : `loot/ModLootTableModifiers` via `LootTableEvents.MODIFY` de Fabric.
 - Les chemins de tags en 1.21 sont au **singulier** (`tags/item`, `tags/block`) ; les identifiants d'objets d'armure et d'outils incluent un sous-dossier (`armor/oceanite_inventory_helmet`, `weapons-tools/oceanite_sword`), que les JSON doivent reproduire.
+
+## Spécificités 26.x (portage depuis 1.21.11)
+
+- Beaucoup de comportements vanilla sont devenus **data-driven** : préférer les données aux mixins.
+  - Échanges des villageois : `data/minecraft/villager_trade/` (Mending → Solidité III via un `minecraft:filtered` dans les échanges du bibliothécaire).
+  - Écorçage / chemins / labour : registre `block_transformer` (houe en Océanite → `data/betterbalance/block_transformer/oceanite_hoe.json`, branché par `DataComponents.BLOCK_TRANSFORMER`). Plus de `AxeItem` / `ShovelItem` / `HoeItem` : `Item.Properties.axe/shovel/hoe`.
+- Format des loot tables : `modifier` (et non `functions`), `type` (et non `function`), `condition: {type}` (et non `conditions: [{condition}]`). Critère `recipe_unlocked` : `recipes`.
+- Les loot tables vanilla surchargées doivent être **recopiées depuis le jar 26.3** puis modifiées, jamais converties à la main depuis une ancienne version.
+- Rendu GUI : `GuiGraphics` → `GuiGraphicsExtractor`, `renderBg`/`renderLabels` → `extractBackground`/`extractLabels`.
+- Fabric API : `ItemGroupEvents` → `CreativeModeTabEvents` (`modifyOutputEvent`, `insertAfter`).

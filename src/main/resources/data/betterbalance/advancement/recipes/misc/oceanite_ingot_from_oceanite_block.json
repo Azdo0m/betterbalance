@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "betterbalance:oceanite_ingot_from_oceanite_block"
+        "recipes": "betterbalance:oceanite_ingot_from_oceanite_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

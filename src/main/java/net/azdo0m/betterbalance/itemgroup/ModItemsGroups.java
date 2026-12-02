@@ -4,7 +4,7 @@ import net.azdo0m.betterbalance.block.ModBlock;
 import net.azdo0m.betterbalance.item.ModArmor;
 import net.azdo0m.betterbalance.item.ModItems;
 import net.azdo0m.betterbalance.item.ModOceanite;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Items;
 
@@ -12,34 +12,34 @@ public class ModItemsGroups {
     public static void registerModItemsGroup(){
 
         // BLOCKS
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
-            content.addAfter(Items.NETHERITE_BLOCK, ModBlock.OCEANITE_BLOCK);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(content -> {
+            content.insertAfter(Items.NETHERITE_BLOCK, ModBlock.OCEANITE_BLOCK);
         });
 
         // INGREDIENTS
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
-            entries.addAfter(Items.NETHERITE_INGOT, ModItems.OCEANITE_INGOT);
-            entries.addAfter(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, ModItems.OCEANITE_UPGRADE_SMITHING_TEMPLATE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.insertAfter(Items.NETHERITE_INGOT, ModItems.OCEANITE_INGOT);
+            entries.insertAfter(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, ModItems.OCEANITE_UPGRADE_SMITHING_TEMPLATE);
         });
 
         // COMBAT
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
-            entries.addAfter(Items.NETHERITE_BOOTS, ModArmor.OCEANITE_HELMET);
-            entries.addAfter(ModArmor.OCEANITE_HELMET, ModArmor.OCEANITE_CHESTPLATE);
-            entries.addAfter(ModArmor.OCEANITE_CHESTPLATE, ModArmor.OCEANITE_LEGGINGS);
-            entries.addAfter(ModArmor.OCEANITE_LEGGINGS, ModArmor.OCEANITE_BOOTS);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
+            entries.insertAfter(Items.NETHERITE_BOOTS, ModArmor.OCEANITE_HELMET);
+            entries.insertAfter(ModArmor.OCEANITE_HELMET, ModArmor.OCEANITE_CHESTPLATE);
+            entries.insertAfter(ModArmor.OCEANITE_CHESTPLATE, ModArmor.OCEANITE_LEGGINGS);
+            entries.insertAfter(ModArmor.OCEANITE_LEGGINGS, ModArmor.OCEANITE_BOOTS);
 
-            entries.addAfter(Items.NETHERITE_SWORD, ModOceanite.OCEANITE_SWORD);
-            entries.addAfter(Items.NETHERITE_SPEAR, ModOceanite.OCEANITE_SPEAR);
-            entries.addAfter(Items.NETHERITE_AXE, ModOceanite.OCEANITE_AXE);
+            entries.insertAfter(Items.NETHERITE_SWORD, ModOceanite.OCEANITE_SWORD);
+            entries.insertAfter(Items.NETHERITE_SPEAR, ModOceanite.OCEANITE_SPEAR);
+            entries.insertAfter(Items.NETHERITE_AXE, ModOceanite.OCEANITE_AXE);
         });
 
         // TOOLS
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
-            entries.addAfter(Items.NETHERITE_HOE, ModOceanite.OCEANITE_SHOVEL);
-            entries.addAfter(ModOceanite.OCEANITE_SHOVEL, ModOceanite.OCEANITE_PICKAXE);
-            entries.addAfter(ModOceanite.OCEANITE_PICKAXE, ModOceanite.OCEANITE_AXE);
-            entries.addAfter(ModOceanite.OCEANITE_AXE, ModOceanite.OCEANITE_HOE);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.insertAfter(Items.NETHERITE_HOE, ModOceanite.OCEANITE_SHOVEL);
+            entries.insertAfter(ModOceanite.OCEANITE_SHOVEL, ModOceanite.OCEANITE_PICKAXE);
+            entries.insertAfter(ModOceanite.OCEANITE_PICKAXE, ModOceanite.OCEANITE_AXE);
+            entries.insertAfter(ModOceanite.OCEANITE_AXE, ModOceanite.OCEANITE_HOE);
         });
     }
 }

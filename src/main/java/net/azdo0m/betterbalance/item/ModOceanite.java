@@ -6,12 +6,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 
 import java.util.function.Function;
@@ -35,6 +33,9 @@ public class ModOceanite {
             OCEANITE_TOOL_MATERIALS // réparation
     );
 
+    public static final ResourceKey<net.minecraft.core.component.BlockTransformer> OCEANITE_HOE_TRANSFORMER =
+            ResourceKey.create(Registries.BLOCK_TRANSFORMER, Identifier.fromNamespaceAndPath(MOD_ID, "oceanite_hoe"));
+
     // WEAPONS
     public static final Item OCEANITE_SWORD = register("weapons-tools/oceanite_sword", Item::new,
             new Item.Properties().sword(OCEANITE, 3.0F, -2.4F));
@@ -45,11 +46,13 @@ public class ModOceanite {
     public static final Item OCEANITE_PICKAXE = register("weapons-tools/oceanite_pickaxe", Item::new,
             new Item.Properties().pickaxe(OCEANITE, 1.0F, -2.8F));
     public static final Item OCEANITE_AXE = register("weapons-tools/oceanite_axe",
-            p -> new AxeItem(OCEANITE, 5.0F, -3.0F, p), new Item.Properties());
+            Item::new, new Item.Properties().axe(OCEANITE, 5.0F, -3.0F));
     public static final Item OCEANITE_SHOVEL = register("weapons-tools/oceanite_shovel",
-            p -> new ShovelItem(OCEANITE, 1.5F, -3.0F, p), new Item.Properties());
+            Item::new, new Item.Properties().shovel(OCEANITE, 1.5F, -3.0F));
     public static final Item OCEANITE_HOE = register("weapons-tools/oceanite_hoe",
-            p -> new HoeItem(OCEANITE, -4.0F, 0.0F, p), new Item.Properties());
+            Item::new, new Item.Properties().hoe(OCEANITE, -4.0F, 0.0F)
+                    // Labour hydrate : transformateur data/betterbalance/block_transformer/oceanite_hoe.json
+                    .delayedComponent(DataComponents.BLOCK_TRANSFORMER, registries -> registries.getOrThrow(OCEANITE_HOE_TRANSFORMER)));
 
     // Creation
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
