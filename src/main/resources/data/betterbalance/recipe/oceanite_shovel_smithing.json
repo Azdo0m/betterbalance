@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#betterbalance:oceanite_tool_materials",
+  "base": "minecraft:diamond_shovel",
+  "result": {
+    "id": "betterbalance:weapons-tools/oceanite_shovel"
+  },
+  "template": "betterbalance:oceanite_upgrade_smithing_template"
+}

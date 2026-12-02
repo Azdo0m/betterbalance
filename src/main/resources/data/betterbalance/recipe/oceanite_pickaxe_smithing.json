@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#betterbalance:oceanite_tool_materials",
+  "base": "minecraft:diamond_pickaxe",
+  "result": {
+    "id": "betterbalance:weapons-tools/oceanite_pickaxe"
+  },
+  "template": "betterbalance:oceanite_upgrade_smithing_template"
+}

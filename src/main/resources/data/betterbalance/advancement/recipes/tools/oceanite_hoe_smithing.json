@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oceanite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#betterbalance:oceanite_tool_materials"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "betterbalance:oceanite_hoe_smithing"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oceanite_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "betterbalance:oceanite_hoe_smithing"
+    ]
+  }
+}

@@ -27,5 +27,6 @@
   "tooltip.betterbalance.autosmelt": "Fusion automatique",
   "tooltip.betterbalance.drenching": "Détrempe",
   "tooltip.betterbalance.lava_swimming": "Nage dans la lave",
-  "tooltip.betterbalance.full_set": "Armure complète :"
+  "tooltip.betterbalance.full_set": "Armure complète :",
+  "tooltip.betterbalance.when_wet": "Quand mouillé :"
 }

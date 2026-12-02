@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "#betterbalance:oceanite_tool_materials",
+  "base": "minecraft:diamond_chestplate",
+  "result": {
+    "id": "betterbalance:armor/oceanite_inventory_chestplate"
+  },
+  "template": "betterbalance:oceanite_upgrade_smithing_template"
+}

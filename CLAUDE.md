@@ -1,0 +1,34 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Projet
+
+BetterBalance : mod **Fabric** pour **Minecraft 1.21.11** (Java 21, mappings **officiels Mojang** via `loom.officialMojangMappings()` — donc noms `Level`, `ItemStack`, `BlockBehaviour`, pas Yarn). Versions dans `gradle.properties`. L'utilisateur parle français.
+
+## Règle absolue
+
+`docs/HISTORIQUE-jusqu-au-2026-12-01.md` est un document **figé** : ne jamais le modifier, le renommer ni le supprimer. Il décrit tout le travail antérieur au 2026-12-02 (features en place + problèmes connus) — le lire pour le contexte. Documenter les évolutions ultérieures ailleurs.
+
+## Commandes
+
+- `./gradlew build` — compile et produit le jar dans `build/libs/` (seule étape de la CI GitHub).
+- `./gradlew runClient` / `./gradlew runServer` — lance le jeu avec le mod (dossier `run/`).
+- `./gradlew runDatagen` — entrypoint présent mais `BetterBalanceDataGenerator` est vide : tous les JSON sont écrits à la main.
+- Aucun test automatisé ; la vérification se fait en jeu.
+
+## Architecture
+
+Deux moitiés indépendantes :
+
+1. **Rééquilibrages vanilla** = mixins dans `net.azdo0m.betterbalance.mixin.{anvil,entities,items,logic,blocks,effects,client}`. Chaque nouveau mixin doit être ajouté à `src/main/resources/betterbalance.mixins.json` : liste `mixins` (les anciens mixins d'écran `AnvilScreenMixin` / `BeaconScreenMixin` y sont aussi) ou liste `client` pour les classes client-only (`mixin.client`). `defaultRequire: 1` : une injection qui ne trouve pas sa cible fait planter le lancement, et la compilation ne le détecte pas (pas de validation des cibles avec les mappings Mojang) — vérifier les signatures avec `javap` sur le jar Minecraft mappé dans `.gradle/loom-cache/`. MixinExtras est disponible (`@ModifyReturnValue`, `@WrapOperation`, `@ModifyExpressionValue`, `@Local`). Convention : méthodes injectées préfixées `betterbalance$`, champs/méthodes ajoutés annotés `@Unique`.
+   - **Effets d'équipement Netherite/Océanite** (`effects/` + `mixin/effects/`) : `ModEquipment` liste les objets concernés et teste l'armure complète. Les bonus « intégrés » passent par `VirtualEnchantments` : l'objet se comporte comme s'il avait l'enchantement, au niveau **max(virtuel, réel), jamais additionné** (règle voulue par l'utilisateur). Ils ne sont pas stockés sur l'objet (pas de brillance, l'enclume ne les voit pas). Infobulles dans `EquipmentTooltips` (client) : **vanilla-like, concises et générales** (souhait de l'utilisateur, une version descriptive a été refusée) — lignes grises façon enchantement sous le nom, bonus d'armure complète façon section d'attributs. Le détail des effets est dans `docs/effets-equipement.md`, à tenir à jour quand un effet change.
+2. **Contenu Océanite** = registres statiques. Les objets sont créés dans des initialiseurs `static final` ; les méthodes `registerXxx()` appelées depuis `BetterBalance.onInitialize()` ne servent qu'à forcer le chargement des classes — toute nouvelle classe de registre doit y être appelée. Les blocs (`block/ModBlock`) enregistrent aussi leur `BlockItem`. `itemgroup/ModItemsGroups` place les objets dans les onglets créatifs vanilla.
+
+Ressources :
+- `assets/betterbalance/` : `items/` (définitions d'objets 1.21.4+) + `models/` + `textures/`, `equipment/` pour l'armure portée, `lang/` (`en_us`, `en_uk`, `fr_fr` — tenir les trois à jour).
+- `data/betterbalance/` : recettes, loot table du bloc, tags du mod.
+- `data/minecraft/` : surcharges de vanilla (loot tables entières remplacées : `entities/elder_guardian`, `archaeology/ocean_ruin_*`) et ajouts aux tags vanilla avec `"replace": false`. Les items Océanite doivent être dans les tags vanilla (`swords`, `pickaxes`, `head_armor`…) sinon ils ne sont pas enchantables.
+- Textures d'items à la résolution vanilla (16×16, 32×32 pour la lance en main), pas agrandies. Modèles d'outils/armes : parent `minecraft:item/handheld` ; la lance suit le schéma vanilla (icône + modèle `spear_in_hand` choisi par `display_context`).
+- Ajouts de butin aux coffres vanilla (sans remplacer la table) : `loot/ModLootTableModifiers` via `LootTableEvents.MODIFY` de Fabric.
+- Les chemins de tags en 1.21 sont au **singulier** (`tags/item`, `tags/block`) ; les identifiants d'objets d'armure et d'outils incluent un sous-dossier (`armor/oceanite_inventory_helmet`, `weapons-tools/oceanite_sword`), que les JSON doivent reproduire.

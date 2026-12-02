@@ -27,5 +27,6 @@
   "tooltip.betterbalance.autosmelt": "Autosmelt",
   "tooltip.betterbalance.drenching": "Drenching",
   "tooltip.betterbalance.lava_swimming": "Lava Swimming",
-  "tooltip.betterbalance.full_set": "With full set:"
+  "tooltip.betterbalance.full_set": "With full set:",
+  "tooltip.betterbalance.when_wet": "When wet:"
 }

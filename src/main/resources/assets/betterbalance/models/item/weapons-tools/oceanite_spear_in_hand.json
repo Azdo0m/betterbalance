@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/spear_in_hand",
+  "textures": {
+    "layer0": "betterbalance:item/weapons-tools/oceanite_spear_in_hand"
+  }
+}

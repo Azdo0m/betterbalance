@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_oceanite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "betterbalance:oceanite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "betterbalance:oceanite_ingot_from_oceanite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_oceanite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "betterbalance:oceanite_ingot_from_oceanite_block"
+    ]
+  }
+}
