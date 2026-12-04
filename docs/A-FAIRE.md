@@ -40,7 +40,7 @@ Liste de travail (modifiable). Cocher `[x]` quand c'est fait.
 
 ## Finitions
 
-- [ ] Accent du nom en français : « Oceanite » ou « Océanite » dans `fr_fr.json`
+- [x] Accent du nom en français : « Océanite » partout dans `fr_fr.json`
 - [ ] Nom de la capacité « Détrempe » à valider (traduction `tooltip.betterbalance.drenching`)
 
 ## Technique

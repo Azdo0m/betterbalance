@@ -10,6 +10,10 @@ BetterBalance : mod **Fabric** pour **Minecraft 26.3** (branche `mc-26.3` ; la v
 
 `docs/HISTORIQUE-jusqu-au-2026-12-01.md` est un document **figé** : ne jamais le modifier, le renommer ni le supprimer. Il décrit tout le travail antérieur au 2026-12-02 (features en place + problèmes connus) — le lire pour le contexte. Documenter les évolutions ultérieures ailleurs.
 
+## Documentation
+
+Le `README.md` (anglais, pour GitHub) résume tout et renvoie vers des pages détaillées en anglais : `docs/oceanite.md` (objets, obtention, recettes, statistiques), `docs/gear-effects.md` (effets netherite / Océanite, armures de monture, infobulles) et `docs/vanilla-changes.md` (rééquilibrages vanilla, gamerules, données vanilla remplacées). `docs/effets-equipement.md` est la version française des effets, avec l'emplacement des valeurs dans le code. Toute nouvelle fonctionnalité ou valeur modifiée doit être reportée dans ces fichiers, sur les deux branches.
+
 ## Commandes
 
 - `./gradlew build` — compile et produit le jar dans `build/libs/` (seule étape de la CI GitHub).
