@@ -10,7 +10,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.effects.EnchantmentAttributeEffect;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -51,14 +53,16 @@ public abstract class VirtualEnchantmentMixin {
         return VirtualEnchantments.merge(stack, (ItemEnchantments) enchantments, entity.registryAccess());
     }
 
-    // Armure de monture : ses enchantements virtuels de bottes s'appliquent aussi depuis l'emplacement corps.
-    // Effets lies a la position (Vitesse des ames sur le sable des ames)
+    // Armure de cheval : ses enchantements de bottes (vrais ou virtuels) s'appliquent depuis l'emplacement corps.
+    // Effets lies a la position (Vitesse des ames, Semelles givrantes)
     @Inject(method = "runIterationOnItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentInSlotVisitor;)V",
             at = @At("RETURN"))
     private static void betterbalance$mountArmorEffects(ItemStack stack, EquipmentSlot slot, LivingEntity entity,
                                                         EnchantmentHelper.EnchantmentInSlotVisitor visitor, CallbackInfo ci) {
-        if (VirtualEnchantments.isMountArmorWithVirtual(stack, slot)) {
-            EnchantmentHelper.runIterationOnItem(stack, VirtualEnchantments.MOUNT_EFFECT_SLOT, entity, visitor);
+        if (VirtualEnchantments.isHorseArmorInBody(stack, slot)) {
+            EnchantmentHelper.runIterationOnItem(stack, VirtualEnchantments.MOUNT_EFFECT_SLOT, entity, (enchantment, level, item) -> {
+                if (VirtualEnchantments.isFeetOnly(enchantment)) visitor.accept(enchantment, level, item);
+            });
         }
     }
 
@@ -67,8 +71,13 @@ public abstract class VirtualEnchantmentMixin {
             at = @At("RETURN"))
     private static void betterbalance$mountArmorModifiers(ItemStack stack, EquipmentSlot slot,
                                                           BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci) {
-        if (VirtualEnchantments.isMountArmorWithVirtual(stack, slot)) {
-            EnchantmentHelper.forEachModifier(stack, VirtualEnchantments.MOUNT_EFFECT_SLOT, consumer);
+        if (VirtualEnchantments.isHorseArmorInBody(stack, slot)) {
+            EnchantmentHelper.runIterationOnItem(stack, (enchantment, level) -> {
+                if (!VirtualEnchantments.isFeetOnly(enchantment)) return;
+                for (EnchantmentAttributeEffect effect : enchantment.value().getEffects(EnchantmentEffectComponents.ATTRIBUTES)) {
+                    consumer.accept(effect.attribute(), effect.getModifier(level, VirtualEnchantments.MOUNT_EFFECT_SLOT));
+                }
+            });
         }
     }
 }

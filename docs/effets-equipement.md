@@ -54,7 +54,16 @@ Les effets ne concernent que l'animal, jamais le cavalier. Les bonus intégrés 
 | Nautile en netherite | Immunité aux flammes · dégâts de lave −75 % · nage et respire dans la lave comme dans l'eau (vitesse et ruée comprises) · **Ruée bouillante** : chaque créature percutée pendant la ruée subit 4 dégâts et est projetée (une fois par ruée ; ni le cavalier, ni ses animaux) |
 | Nautile en Océanite | **Charge renforcée** : ruée 30 % plus puissante, recharge −40 % (2 s → 1,2 s) · dans l'eau : Régénération (1 PV / 2,5 s) et +20 % de vitesse de nage montée |
 
-Les enchantements de bottes (Vitesse des âmes, Agilité aquatique) ne marchent normalement qu'aux pieds : sur une armure de monture, le jeu les applique comme si elle était portée aux pieds.
+### Enchantement des armures de monture
+
+Toutes les armures de cheval et de nautile (cuir, cuivre, fer, or, diamant, netherite, Océanite) s'enchantent à la table et avec des livres, avec l'enchantabilité de leur matériau (l'or s'enchante le mieux). Elles restent **sans durabilité** : ni Solidité, ni Raccommodage (l'Étoile du Nether ne marche pas dessus).
+
+| Armure | Enchantements possibles |
+|---|---|
+| Cheval et nautile | Protection, Protection contre le feu / les explosions / les projectiles, Épines |
+| Cheval seulement | Chute amortie, Agilité aquatique, Vitesse des âmes, Semelles givrantes (ces deux derniers : livres uniquement, comme en vanilla) |
+
+Les enchantements réservés aux pieds (Vitesse des âmes, Agilité aquatique, Semelles givrantes) ne marchent normalement pas sur l'emplacement corps : sur une armure de cheval, le jeu les applique comme si elle était portée aux pieds. Les bonus intégrés suivent la règle habituelle : armure de cheval en netherite + livre Vitesse des âmes III → Vitesse des âmes III.
 
 ## Obtention de l'Océanite
 
@@ -110,7 +119,9 @@ Un bonus intégré n'est pas affiché si l'objet a déjà le vrai enchantement �
 | Charge de la lance sous l'eau | `mixin/effects/OceaniteSpearMixin.java` |
 | Puissance de conduit (armure complète) | `effects/ModEquipmentEffects.java` |
 | Chances du modèle dans les coffres | `loot/ModLootTableModifiers.java` |
-| Bonus intégrés des armures de monture (emplacement corps → pieds) | `effects/VirtualEnchantments.java` + `mixin/effects/VirtualEnchantmentMixin.java` |
+| Enchantements de bottes des armures de cheval (emplacement corps → pieds) | `effects/VirtualEnchantments.java` + `mixin/effects/VirtualEnchantmentMixin.java` |
+| Enchantabilité des armures de monture | `item/ModArmor.java` |
+| Enchantements autorisés sur les armures de monture | tags `data/betterbalance/tags/item/{horse,mount}_armor.json`, ajoutés à `data/minecraft/tags/item/enchantable/{chest,foot}_armor.json` |
 | Nautile : ruée, recharge, régénération, vitesse, ruée bouillante | `mixin/effects/MountNautilusMixin.java` |
 | Nautile en netherite : respiration dans la lave | `mixin/effects/NautilusLavaBreathingMixin.java` |
 | Cheval : vitesse dans le désert / badlands (netherite), sous la pluie / en marais (Océanite) | `mixin/effects/MountHorseMixin.java` |
