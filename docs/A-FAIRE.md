@@ -6,12 +6,14 @@ Liste de travail (modifiable). Cocher `[x]` quand c'est fait.
 
 - [x] Tester en jeu les ajouts du 2026-12-02 (outils/armes Océanite, modèle d'amélioration, effets Netherite/Océanite, infobulles, élytres)
 - [ ] Commiter tout le travail depuis `5df59ab`
-- [ ] **Bug** : ajouter la pioche en Océanite au tag `minecraft:cluster_max_harvestables` (sinon elle récolte moins d'améthyste que les autres pioches)
+- [x] **Bug** : ajouter la pioche en Océanite au tag `minecraft:cluster_max_harvestables` (sinon elle récolte moins d'améthyste que les autres pioches)
 
 ## Contenu Océanite
 
 - [ ] Lingot d'Océanite comme **matériau de garniture d'armure** (trim) : entrée `trim_material` (couleur), tag `minecraft:trim_materials`, textures de palette
-- [ ] **Armure de nautile en Océanite** (équivalent de l'armure de nautile en netherite), via le modèle d'amélioration
+- [x] **Armures de cheval et de nautile en Océanite** (équivalents netherite), via le modèle d'amélioration
+- [x] Effets des armures de cheval et de nautile (netherite et Océanite)
+- [ ] Tester en jeu les effets des armures de monture, surtout la ruée bouillante (expérimentale) et le nautile dans la lave
 - [ ] Texture définitive du **modèle d'amélioration en Océanite** (actuellement : placeholder = modèle de netherite recoloré en cyan)
 - [ ] *(optionnel)* Objets en Océanite qui flottent / ne disparaissent pas dans l'eau (miroir de la netherite dans la lave)
 - [ ] *(optionnel)* Succès type « Cover Me in Debris » pour l'armure complète en Océanite

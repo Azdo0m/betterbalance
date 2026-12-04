@@ -8,6 +8,8 @@
   "item.betterbalance.armor.oceanite_inventory_chestplate": "Oceanite Chestplate",
   "item.betterbalance.armor.oceanite_inventory_leggings": "Oceanite Leggings",
   "item.betterbalance.armor.oceanite_inventory_boots": "Oceanite Boots",
+  "item.betterbalance.armor.oceanite_horse_armor": "Oceanite Horse Armor",
+  "item.betterbalance.armor.oceanite_nautilus_armor": "Oceanite Nautilus Armor",
 
   "item.betterbalance.weapons-tools.oceanite_sword": "Oceanite Sword",
   "item.betterbalance.weapons-tools.oceanite_spear": "Oceanite Spear",
@@ -21,7 +23,7 @@
   "item.betterbalance.oceanite_upgrade_smithing_template.new": "Oceanite Upgrade",
   "item.betterbalance.smithing_template.oceanite_upgrade.applies_to": "Diamond Equipment",
   "item.betterbalance.smithing_template.oceanite_upgrade.ingredients": "Oceanite Ingot",
-  "item.betterbalance.smithing_template.oceanite_upgrade.base_slot_description": "Add diamond armor, weapon, or tool",
+  "item.betterbalance.smithing_template.oceanite_upgrade.base_slot_description": "Add diamond armor, weapon, tool, or mount armor",
   "item.betterbalance.smithing_template.oceanite_upgrade.additions_slot_description": "Add Oceanite Ingot",
 
   "tooltip.betterbalance.autosmelt": "Autosmelt",
@@ -29,6 +31,11 @@
   "tooltip.betterbalance.lava_swimming": "Lava Swimming",
   "tooltip.betterbalance.full_set": "With full set:",
   "tooltip.betterbalance.when_wet": "When wet:",
+  "tooltip.betterbalance.boiling_dash": "Boiling Dash",
+  "tooltip.betterbalance.empowered_dash": "Empowered Dash",
+  "tooltip.betterbalance.desert_or_badlands": "In deserts or badlands:",
+  "tooltip.betterbalance.rain_or_swamp": "In rain or swamps:",
+  "tooltip.betterbalance.in_water": "In water:",
 
   "gamerule.betterbalance.nether_wood_burning": "Overworld wood burns in the Nether",
   "gamerule.betterbalance.nether_wood_burning.description": "Whether Overworld wood, planks and leaves placed in the Nether catch fire."

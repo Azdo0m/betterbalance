@@ -32,6 +32,8 @@ public class ModItemsGroups {
             entries.addAfter(Items.NETHERITE_SWORD, ModOceanite.OCEANITE_SWORD);
             entries.addAfter(Items.NETHERITE_SPEAR, ModOceanite.OCEANITE_SPEAR);
             entries.addAfter(Items.NETHERITE_AXE, ModOceanite.OCEANITE_AXE);
+            entries.addAfter(Items.NETHERITE_HORSE_ARMOR, ModArmor.OCEANITE_HORSE_ARMOR);
+            entries.addAfter(Items.NETHERITE_NAUTILUS_ARMOR, ModArmor.OCEANITE_NAUTILUS_ARMOR);
         });
 
         // TOOLS

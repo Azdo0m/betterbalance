@@ -31,7 +31,8 @@ public class ModArmorMaterial {
                     ArmorType.HELMET, 3,
                     ArmorType.CHESTPLATE, 8,
                     ArmorType.LEGGINGS, 6,
-                    ArmorType.BOOTS, 3
+                    ArmorType.BOOTS, 3,
+                    ArmorType.BODY, 19 // cheval / nautile
             ),
             15, // enchantmentValue
             SoundEvents.ARMOR_EQUIP_NETHERITE,

@@ -43,6 +43,19 @@ Les boules de feu (ghast, blaze) ne sont **pas** couvertes par l'immunité.
 | Bottes | Agilité aquatique I intégrée |
 | **Armure complète** | Puissance de conduit dans l'eau |
 
+## Armures de monture
+
+Les effets ne concernent que l'animal, jamais le cavalier. Les bonus intégrés suivent la même règle que pour l'armure (niveau max, sans cumul).
+
+| Armure | Effets |
+|---|---|
+| Cheval en netherite | Vitesse des âmes I intégrée (sable et terre des âmes) · **+20 % de vitesse** dans le désert et les badlands · immunité aux flammes · dégâts de lave −75 % · déplacement dans la lave avec la physique de l'eau |
+| Cheval en Océanite | Agilité aquatique I intégrée (le cheval ne plonge pas avec un cavalier : effet en surface) · **+20 % de vitesse** sous la pluie et dans les marais / mangroves |
+| Nautile en netherite | Immunité aux flammes · dégâts de lave −75 % · nage et respire dans la lave comme dans l'eau (vitesse et ruée comprises) · **Ruée bouillante** : chaque créature percutée pendant la ruée subit 4 dégâts et est projetée (une fois par ruée ; ni le cavalier, ni ses animaux) |
+| Nautile en Océanite | **Charge renforcée** : ruée 30 % plus puissante, recharge −40 % (2 s → 1,2 s) · dans l'eau : Régénération (1 PV / 2,5 s) et +20 % de vitesse de nage montée |
+
+Les enchantements de bottes (Vitesse des âmes, Agilité aquatique) ne marchent normalement qu'aux pieds : sur une armure de monture, le jeu les applique comme si elle était portée aux pieds.
+
 ## Obtention de l'Océanite
 
 - **Lingots** : Gardien ancien (1–3, +Butin) et archéologie des ruines océaniques.
@@ -76,6 +89,10 @@ Grises sous le nom, comme des enchantements, et bonus d'armure complète en bas,
 | Pioche en Océanite | Affinité aquatique |
 | Casque / bottes en Océanite | Apnée I / Agilité aquatique I |
 | Armure en Océanite | *Armure complète :* Puissance de conduit |
+| Armure de cheval en netherite | Vitesse des âmes I · Résistance au feu · Nage dans la lave · *Dans le désert ou les badlands :* +20 % Vitesse |
+| Armure de nautile en netherite | Résistance au feu · Nage dans la lave · Ruée bouillante |
+| Armure de cheval en Océanite | Agilité aquatique I · *Sous la pluie ou en marais :* +20 % Vitesse |
+| Armure de nautile en Océanite | Charge renforcée · *Dans l'eau :* Régénération, +20 % Vitesse |
 
 Un bonus intégré n'est pas affiché si l'objet a déjà le vrai enchantement à un niveau au moins égal.
 « Détrempe » regroupe les effets d'eau propres à chaque objet (ralentir/éteindre, boue et béton, terre hydratée, charge sous l'eau).
@@ -93,3 +110,7 @@ Un bonus intégré n'est pas affiché si l'objet a déjà le vrai enchantement �
 | Charge de la lance sous l'eau | `mixin/effects/OceaniteSpearMixin.java` |
 | Puissance de conduit (armure complète) | `effects/ModEquipmentEffects.java` |
 | Chances du modèle dans les coffres | `loot/ModLootTableModifiers.java` |
+| Bonus intégrés des armures de monture (emplacement corps → pieds) | `effects/VirtualEnchantments.java` + `mixin/effects/VirtualEnchantmentMixin.java` |
+| Nautile : ruée, recharge, régénération, vitesse, ruée bouillante | `mixin/effects/MountNautilusMixin.java` |
+| Nautile en netherite : respiration dans la lave | `mixin/effects/NautilusLavaBreathingMixin.java` |
+| Cheval : vitesse dans le désert / badlands (netherite), sous la pluie / en marais (Océanite) | `mixin/effects/MountHorseMixin.java` |

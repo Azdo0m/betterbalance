@@ -25,6 +25,22 @@ public final class ModEquipment {
     // Armes qui ralentissent / eteignent la cible
     public static final Set<Item> OCEANITE_MELEE = Set.of(ModOceanite.OCEANITE_SWORD, ModOceanite.OCEANITE_AXE);
 
+    // Armures de monture (cheval / nautile) qui ont des effets
+    public static final Set<Item> MOUNT_ARMOR = Set.of(
+            Items.NETHERITE_HORSE_ARMOR, Items.NETHERITE_NAUTILUS_ARMOR,
+            ModArmor.OCEANITE_HORSE_ARMOR, ModArmor.OCEANITE_NAUTILUS_ARMOR);
+
+    /** Armure complete en netherite ou armure de monture en netherite : flammes, lave -75 %, nage dans la lave. */
+    public static boolean hasNetheriteFireProtection(LivingEntity entity) {
+        return hasFullNetherite(entity)
+                || wearsBody(entity, Items.NETHERITE_HORSE_ARMOR) || wearsBody(entity, Items.NETHERITE_NAUTILUS_ARMOR);
+    }
+
+    /** Armure portee dans l'emplacement corps (cheval, nautile...). */
+    public static boolean wearsBody(LivingEntity entity, Item item) {
+        return entity.getItemBySlot(EquipmentSlot.BODY).is(item);
+    }
+
     public static boolean hasFullNetherite(LivingEntity entity) {
         return isWearing(entity, Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS);
     }

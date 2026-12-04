@@ -13,6 +13,12 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+
+import java.util.function.BiConsumer;
 
 // Injecte les enchantements virtuels (voir VirtualEnchantments) dans les lectures d'enchantements du jeu.
 // L'enclume, la meule, l'infobulle et la brillance lisent le composant directement : ils ne voient pas le virtuel.
@@ -42,5 +48,26 @@ public abstract class VirtualEnchantmentMixin {
                                                            @Local(argsOnly = true) LivingEntity entity) {
         if (!VirtualEnchantments.hasAny(stack)) return enchantments;
         return VirtualEnchantments.merge(stack, (ItemEnchantments) enchantments, entity.registryAccess());
+    }
+
+    // Armure de monture : ses enchantements virtuels de bottes s'appliquent aussi depuis l'emplacement corps.
+    // Effets lies a la position (Vitesse des ames sur le sable des ames)
+    @Inject(method = "runIterationOnItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentInSlotVisitor;)V",
+            at = @At("RETURN"))
+    private static void betterbalance$mountArmorEffects(ItemStack stack, EquipmentSlot slot, LivingEntity entity,
+                                                        EnchantmentHelper.EnchantmentInSlotVisitor visitor, CallbackInfo ci) {
+        if (VirtualEnchantments.isMountArmorWithVirtual(stack, slot)) {
+            EnchantmentHelper.runIterationOnItem(stack, VirtualEnchantments.MOUNT_EFFECT_SLOT, entity, visitor);
+        }
+    }
+
+    // Attributs d'equipement (Agilite aquatique)
+    @Inject(method = "forEachModifier(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V",
+            at = @At("RETURN"))
+    private static void betterbalance$mountArmorModifiers(ItemStack stack, EquipmentSlot slot,
+                                                          BiConsumer<Holder<Attribute>, AttributeModifier> consumer, CallbackInfo ci) {
+        if (VirtualEnchantments.isMountArmorWithVirtual(stack, slot)) {
+            EnchantmentHelper.forEachModifier(stack, VirtualEnchantments.MOUNT_EFFECT_SLOT, consumer);
+        }
     }
 }

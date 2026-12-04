@@ -29,6 +29,9 @@
 		"effects.EquipmentDamageMixin",
 		"effects.FluidMovementMixin",
 		"effects.OceaniteSpearMixin",
+		"effects.MountNautilusMixin",
+		"effects.NautilusLavaBreathingMixin",
+		"effects.MountHorseMixin",
 		"effects.OceaniteHoeMixin"
 	],
 	"client": [
