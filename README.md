@@ -1,8 +1,23 @@
-# BetterBalance
+<p align="center"><img src="src/main/resources/assets/betterbalance/icon.png" width="128" alt="BetterBalance icon"></p>
 
-A **Fabric** mod for Minecraft Java Edition that rebalances several vanilla mechanics, makes some overlooked things useful, and adds a new ocean material: **Oceanite**.
+<h1 align="center">BetterBalance</h1>
 
-> This branch targets **Minecraft 1.21.11**. The Minecraft 26.3 version lives on the [`mc-26.3`](../../tree/mc-26.3) branch.
+<p align="center">
+A <b>Fabric</b> mod for Minecraft Java Edition that rebalances several vanilla mechanics, makes overlooked things useful,<br>
+gives netherite a fire identity and adds a new water material: <b>Oceanite</b>.
+</p>
+
+> This branch targets **Minecraft 1.21.11**. The Minecraft 26.3 version lives on the [`mc-26.3`](../../tree/mc-26.3) branch. Both versions have the same features.
+
+## Contents
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Features at a glance](#features-at-a-glance)
+- [Detailed documentation](#detailed-documentation)
+- [Branches](#branches)
+- [Building](#building)
+- [License](#license)
 
 ## Requirements
 
@@ -13,33 +28,59 @@ A **Fabric** mod for Minecraft Java Edition that rebalances several vanilla mech
 | [Fabric API](https://modrinth.com/mod/fabric-api) | 0.141.3+1.21.11 or newer for 1.21.11 |
 | Java | 21 (bundled with the Minecraft launcher) |
 
+The mod is needed on **both the client and the server**.
+
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 1.21.11.
 2. Download `betterbalance-<version>+1.21.11.jar` from the [Releases](../../releases) page (pick the **1.21.11** release).
-3. Put the jar and Fabric API in your `mods/` folder.
+3. Put the jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `mods/` folder.
 
-## Features
+## Features at a glance
 
-### Oceanite
-- Oceanite **ingot** and **block** (the block works as a beacon base, the ingot as beacon payment).
-- Oceanite **armor, sword, spear and tools**, made by upgrading diamond gear at a smithing table with an **Oceanite Upgrade Smithing Template**.
-- Ingots drop from the **Elder Guardian** and from ocean ruin **archaeology**. Templates are found in underwater chests (buried treasure, shipwrecks, ocean ruins) and can be duplicated with 7 diamonds and a prismarine block.
+### 🌊 Oceanite — a new ocean material → [full details](docs/oceanite.md)
 
-### Netherite (fire) and Oceanite (water) gear
-- **Netherite**: built-in Fire Aspect on weapons, **autosmelt** on tools, built-in Fire Protection on armor. Full set: immune to flames, greatly reduced lava damage, swim in lava.
-- **Oceanite**: weapons slow and extinguish the target (+20% damage while wet), full mining speed underwater, the shovel turns dirt into mud and concrete powder into concrete, the hoe tills already-hydrated farmland, built-in Respiration and Depth Strider. Full set: Conduit Power in water.
-- Built-in bonuses never stack with enchantments: the highest level wins.
+- **Oceanite Ingot**, **Block of Oceanite**, **Oceanite Upgrade Smithing Template**.
+- Full Oceanite gear: **armor, sword, spear, pickaxe, axe, shovel, hoe, horse armor and nautilus armor**, made by upgrading **diamond** gear at a smithing table.
+- **Same stats as netherite** (armor 3/8/6/3, toughness 3, knockback resistance 10% per piece, tools 2031 durability, horse/nautilus armor 19).
+- **Ingots**: Elder Guardian (1–3, +Looting) and ocean ruin archaeology. **Templates**: ocean chests (buried treasure 50%, shipwrecks and ocean ruins up to 35% underwater), duplicated with 7 diamonds + 1 prismarine.
+- Beacon: the block works as a beacon base, the ingot as payment.
 
-Full details (in French): [docs/effets-equipement.md](docs/effets-equipement.md).
+### 🔥 Netherite & 💧 Oceanite gear effects → [full details](docs/gear-effects.md)
 
-### Vanilla rebalancing
-- **Mending** no longer exists as a book (enchanting table, loot, librarians sell Unbreaking III instead). Get it by combining an item with a **Nether Star** in an anvil.
-- **Anvil**: no more "Too Expensive!" for plain repairs.
-- **Tools**: reworked durability (iron 1000, gold 500, copper 250); gold tools harvest like iron.
-- **Elytra**: unusable for 30 s when wet (water or rain).
-- **Nether**: Overworld wood placed in the Nether catches fire (disable with `/gamerule betterbalance:nether_wood_burning false`).
-- **Mobs**: zombies and zoglins poison, spiders cause nausea (and some spin cobwebs), magma cubes set you on fire, Zombie Nautilus poisons.
+| | Netherite (fire) | Oceanite (water) |
+|---|---|---|
+| **Weapons** | Built-in Fire Aspect I | Slow and extinguish the target · +20% damage when wet (water or rain) |
+| **Tools** | Autosmelt (Fortune works, Silk Touch disables it) | Full mining speed underwater · shovel makes mud and concrete · hoe tills hydrated farmland |
+| **Spear** | Built-in Fire Aspect I | Underwater thrust, longer and easier charge |
+| **Armor pieces** | Built-in Fire Protection I | Helmet: Respiration I · Boots: Depth Strider I |
+| **Full set** | Flame immunity · lava damage −75% · swim in lava · clear lava view | Conduit Power in water |
+| **Horse armor** | Soul Speed I · +20% speed in deserts and badlands · flame immunity · lava −75% · walks through lava | Depth Strider I · +20% speed in rain and swamps |
+| **Nautilus armor** | Flame immunity · lava −75% · swims and breathes in lava · **Boiling Dash** (dash hits deal 4 damage) | **Empowered Dash** (+30% power, −40% cooldown) · Regeneration and +20% swim speed in water |
+
+Built-in bonuses work like enchantments but **never stack** with real ones: the highest level wins.
+
+### 🐴 Enchantable mount armor → [full details](docs/gear-effects.md#enchanting-mount-armor)
+
+- **Every** horse and nautilus armor can be enchanted (table and books): Protection (all types) and Thorns; horse armor also takes Feather Falling, Depth Strider, Soul Speed and Frost Walker.
+
+### ⚖️ Vanilla rebalancing → [full details](docs/vanilla-changes.md)
+
+- **Mending** can no longer be found or bought (enchanting table, loot, trial chambers; librarians sell **Unbreaking III** instead). Get it by combining an item with a **Nether Star** in an anvil (40 levels).
+- **Anvil**: no more "Too Expensive!" for plain repairs and renaming.
+- **Tools**: durability iron **1000** (was 250), gold **500** (was 32), copper **250** (was 190); **gold tools harvest like iron**.
+- **Elytra**: can't glide while wet (water or rain), 30 s cooldown.
+- **Nether**: Overworld wood placed in the Nether catches fire (`/gamerule betterbalance:nether_wood_burning false` to disable).
+- **Mobs**: zombies and zoglins poison, spiders cause nausea (40% leave cobwebs when they die), magma cubes set you on fire, the Zombie Nautilus poisons.
+
+## Detailed documentation
+
+| Page | Content |
+|---|---|
+| [docs/oceanite.md](docs/oceanite.md) | Items, IDs, how to get Oceanite, recipes, every stat |
+| [docs/gear-effects.md](docs/gear-effects.md) | Every netherite and Oceanite effect, mount armor, enchanting mount armor, tooltips |
+| [docs/vanilla-changes.md](docs/vanilla-changes.md) | Mending, anvil, tools, elytra, Nether, mobs, game rules, overridden vanilla data |
+| [docs/effets-equipement.md](docs/effets-equipement.md) | Gear effects in French, with where each value is set in the code |
 
 ## Branches
 
@@ -54,7 +95,11 @@ Full details (in French): [docs/effets-equipement.md](docs/effets-equipement.md)
 ./gradlew build
 ```
 
+A **JDK 21** is required.
+
 The mod jar is `build/libs/betterbalance-<version>+1.21.11.jar` (ignore the `-sources` jar).
+
+`./gradlew runClient` / `./gradlew runServer` start the game with the mod (in `run/`).
 
 ## License
 
