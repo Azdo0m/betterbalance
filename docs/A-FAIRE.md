@@ -13,6 +13,7 @@ Liste de travail (modifiable). Cocher `[x]` quand c'est fait.
 - [ ] Lingot d'Océanite comme **matériau de garniture d'armure** (trim) : entrée `trim_material` (couleur), tag `minecraft:trim_materials`, textures de palette
 - [x] **Armures de cheval et de nautile en Océanite** (équivalents netherite), via le modèle d'amélioration
 - [x] Effets des armures de cheval et de nautile (netherite et Océanite)
+- [x] Armures de cheval et de nautile enchantables (protections, Épines ; enchantements de bottes pour le cheval)
 - [ ] Tester en jeu les effets des armures de monture, surtout la ruée bouillante (expérimentale) et le nautile dans la lave
 - [ ] Texture définitive du **modèle d'amélioration en Océanite** (actuellement : placeholder = modèle de netherite recoloré en cyan)
 - [ ] *(optionnel)* Objets en Océanite qui flottent / ne disparaissent pas dans l'eau (miroir de la netherite dans la lave)

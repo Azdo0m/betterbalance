@@ -6,10 +6,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantable;
+import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 
+import java.util.Map;
 import java.util.function.Function;
 
 import static net.azdo0m.betterbalance.item.ModItems.register;
@@ -17,6 +23,28 @@ import static net.azdo0m.betterbalance.item.ModItems.register;
 public class ModArmor {
     public static void registerModArmors() {
         BetterBalance.LOGGER.info("Registering Mod Armors for " + BetterBalance.MOD_ID);
+
+        // Armures de cheval et de nautile enchantables (table et livres), enchantabilite du materiau.
+        // Les enchantements autorises sont definis par les tags enchantable/* (data/minecraft/tags/item/enchantable).
+        DefaultItemComponentEvents.MODIFY.register(context -> mountArmorEnchantability().forEach((item, value) ->
+                context.modify(item, components -> components.set(DataComponents.ENCHANTABLE, new Enchantable(value)))));
+    }
+
+    private static Map<Item, Integer> mountArmorEnchantability() {
+        return Map.ofEntries(
+                Map.entry(Items.LEATHER_HORSE_ARMOR, ArmorMaterials.LEATHER.enchantmentValue()),
+                Map.entry(Items.COPPER_HORSE_ARMOR, ArmorMaterials.COPPER.enchantmentValue()),
+                Map.entry(Items.IRON_HORSE_ARMOR, ArmorMaterials.IRON.enchantmentValue()),
+                Map.entry(Items.GOLDEN_HORSE_ARMOR, ArmorMaterials.GOLD.enchantmentValue()),
+                Map.entry(Items.DIAMOND_HORSE_ARMOR, ArmorMaterials.DIAMOND.enchantmentValue()),
+                Map.entry(Items.NETHERITE_HORSE_ARMOR, ArmorMaterials.NETHERITE.enchantmentValue()),
+                Map.entry(OCEANITE_HORSE_ARMOR, ModArmorMaterial.OCEANITE.enchantmentValue()),
+                Map.entry(Items.COPPER_NAUTILUS_ARMOR, ArmorMaterials.COPPER.enchantmentValue()),
+                Map.entry(Items.IRON_NAUTILUS_ARMOR, ArmorMaterials.IRON.enchantmentValue()),
+                Map.entry(Items.GOLDEN_NAUTILUS_ARMOR, ArmorMaterials.GOLD.enchantmentValue()),
+                Map.entry(Items.DIAMOND_NAUTILUS_ARMOR, ArmorMaterials.DIAMOND.enchantmentValue()),
+                Map.entry(Items.NETHERITE_NAUTILUS_ARMOR, ArmorMaterials.NETHERITE.enchantmentValue()),
+                Map.entry(OCEANITE_NAUTILUS_ARMOR, ModArmorMaterial.OCEANITE.enchantmentValue()));
     }
 
     //HELMET

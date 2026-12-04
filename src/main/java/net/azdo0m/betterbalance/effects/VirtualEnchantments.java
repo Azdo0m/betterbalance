@@ -42,13 +42,19 @@ public final class VirtualEnchantments {
     );
 
     /**
-     * Les enchantements de bottes (Vitesse des ames, Agilite aquatique) ne s'appliquent qu'aux pieds :
-     * sur une armure de monture (emplacement corps), on les applique comme si elle etait portee aux pieds.
+     * Les enchantements reserves aux pieds (Vitesse des ames, Agilite aquatique, Semelles givrantes) ne marchent pas
+     * dans l'emplacement corps : sur une armure de cheval, on les applique comme si elle etait portee aux pieds.
+     * Les autres (protections, Chute amortie, Epines) marchent deja sur le corps et ne sont pas comptes deux fois.
      */
     public static final EquipmentSlot MOUNT_EFFECT_SLOT = EquipmentSlot.FEET;
 
-    public static boolean isMountArmorWithVirtual(ItemStack stack, EquipmentSlot slot) {
-        return slot == EquipmentSlot.BODY && hasAny(stack) && ModEquipment.MOUNT_ARMOR.contains(stack.getItem());
+    public static boolean isHorseArmorInBody(ItemStack stack, EquipmentSlot slot) {
+        return slot == EquipmentSlot.BODY && ModEquipment.HORSE_ARMOR.contains(stack.getItem());
+    }
+
+    /** Enchantement qui ne s'applique qu'aux pieds, pas au corps. */
+    public static boolean isFeetOnly(Holder<Enchantment> enchantment) {
+        return enchantment.value().matchingSlot(MOUNT_EFFECT_SLOT) && !enchantment.value().matchingSlot(EquipmentSlot.BODY);
     }
 
     // Registres du serveur en cours, pour les appels vanilla qui n'ont aucun contexte de monde
