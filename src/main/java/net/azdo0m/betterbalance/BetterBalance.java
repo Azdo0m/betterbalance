@@ -2,6 +2,7 @@ package net.azdo0m.betterbalance;
 
 import net.azdo0m.betterbalance.block.ModBlock;
 import net.azdo0m.betterbalance.effects.ModEquipmentEffects;
+import net.azdo0m.betterbalance.gamerule.ModGameRules;
 import net.azdo0m.betterbalance.item.ModArmor;
 import net.azdo0m.betterbalance.item.ModArmorMaterial;
 import net.azdo0m.betterbalance.item.ModItems;
@@ -35,5 +36,6 @@ public class BetterBalance implements ModInitializer {
 		ModOceanite.registerOceanite();
 		ModLootTableModifiers.registerModLootTableModifiers();
 		ModEquipmentEffects.registerModEquipmentEffects();
+		ModGameRules.registerModGameRules();
 	}
 }

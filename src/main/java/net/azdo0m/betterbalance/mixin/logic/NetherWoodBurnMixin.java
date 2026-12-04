@@ -1,5 +1,6 @@
 package net.azdo0m.betterbalance.mixin.logic;
 
+import net.azdo0m.betterbalance.gamerule.ModGameRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,8 @@ public abstract class NetherWoodBurnMixin {
 
     @Inject(method = "onPlace", at = @At("HEAD"))
     private void betterbalance$burnAndSchedule(Level world, BlockPos pos, BlockState oldState, boolean notify, CallbackInfo ci) {
-        if (!world.isClientSide() && world.dimension() == Level.NETHER) {
+        if (world instanceof ServerLevel serverLevel && world.dimension() == Level.NETHER
+                && serverLevel.getGameRules().get(ModGameRules.NETHER_WOOD_BURNING)) {
             BlockState state = (BlockState) (Object) this;
             if (betterbalance$isCombustible(state) && !betterbalance$isNetherSafe(state)) {
                 betterbalance$spreadFireAround(world, pos);
@@ -32,7 +34,7 @@ public abstract class NetherWoodBurnMixin {
     }
     @Inject(method = "tick", at = @At("HEAD"))
     private void betterbalance$reigniteTick(ServerLevel world, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (world.dimension() == Level.NETHER) {
+        if (world.dimension() == Level.NETHER && world.getGameRules().get(ModGameRules.NETHER_WOOD_BURNING)) {
             BlockState state = (BlockState) (Object) this;
             if (betterbalance$isCombustible(state) && !betterbalance$isNetherSafe(state)) {
                 betterbalance$spreadFireAround(world, pos);

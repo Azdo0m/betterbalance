@@ -38,7 +38,7 @@ Full details (in French): [docs/effets-equipement.md](docs/effets-equipement.md)
 - **Anvil**: no more "Too Expensive!" for plain repairs.
 - **Tools**: reworked durability (iron 1000, gold 500, copper 250); gold tools harvest like iron.
 - **Elytra**: unusable for 30 s when wet (water or rain).
-- **Nether**: Overworld wood placed in the Nether catches fire.
+- **Nether**: Overworld wood placed in the Nether catches fire (disable with `/gamerule betterbalance:nether_wood_burning false`).
 - **Mobs**: zombies and zoglins poison, spiders cause nausea (and some spin cobwebs), magma cubes set you on fire, Zombie Nautilus poisons.
 
 ## Branches
