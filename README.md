@@ -1,61 +1,61 @@
 # BetterBalance
 
-Mod **Fabric** pour Minecraft Java qui rééquilibre plusieurs mécaniques vanilla et rend utiles des choses qui ne l'étaient pas, avec un nouveau matériau marin : l'**Océanite**.
+A **Fabric** mod for Minecraft Java Edition that rebalances several vanilla mechanics, makes some overlooked things useful, and adds a new ocean material: **Oceanite**.
 
-> Cette branche cible **Minecraft 1.21.11**. La version pour Minecraft 26.3 est sur la branche [`mc-26.3`](../../tree/mc-26.3).
+> This branch targets **Minecraft 1.21.11**. The Minecraft 26.3 version lives on the [`mc-26.3`](../../tree/mc-26.3) branch.
 
-## Prérequis
+## Requirements
 
 | | Version |
 |---|---|
 | Minecraft | 1.21.11 |
 | Fabric Loader | ≥ 0.18.4 |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 0.141.3+1.21.11 ou plus récent pour 1.21.11 |
-| Java | 21 (fourni par le launcher Minecraft) |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | 0.141.3+1.21.11 or newer for 1.21.11 |
+| Java | 21 (bundled with the Minecraft launcher) |
 
 ## Installation
 
-1. Installer [Fabric Loader](https://fabricmc.net/use/) pour Minecraft 1.21.11.
-2. Télécharger `betterbalance-<version>+1.21.11.jar` depuis les [Releases](../../releases) (prendre la release **1.21.11**).
-3. Placer le jar et Fabric API dans le dossier `mods/`.
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 1.21.11.
+2. Download `betterbalance-<version>+1.21.11.jar` from the [Releases](../../releases) page (pick the **1.21.11** release).
+3. Put the jar and Fabric API in your `mods/` folder.
 
-## Contenu
+## Features
 
-### Océanite
-- **Lingot** et **bloc** d'Océanite (le bloc sert de base de balise, le lingot de paiement).
-- **Armure, épée, lance et outils** en Océanite, obtenus en améliorant l'équipement en diamant à la table de forgeron avec un **modèle d'amélioration en Océanite**.
-- Lingots : **Gardien ancien** et **archéologie** des ruines océaniques. Modèle : coffres sous-marins (trésors enfouis, épaves, ruines), duplicable avec 7 diamants et un bloc de prismarine.
+### Oceanite
+- Oceanite **ingot** and **block** (the block works as a beacon base, the ingot as beacon payment).
+- Oceanite **armor, sword, spear and tools**, made by upgrading diamond gear at a smithing table with an **Oceanite Upgrade Smithing Template**.
+- Ingots drop from the **Elder Guardian** and from ocean ruin **archaeology**. Templates are found in underwater chests (buried treasure, shipwrecks, ocean ruins) and can be duplicated with 7 diamonds and a prismarine block.
 
-### Équipement Netherite (feu) et Océanite (eau)
-- **Netherite** : Aura de feu intégrée sur les armes, **fusion automatique** des blocs minés, Protection contre le feu intégrée ; armure complète : immunité aux flammes, lave fortement réduite, nage dans la lave.
-- **Océanite** : armes qui ralentissent et éteignent la cible (+20 % de dégâts quand on est mouillé), minage à pleine vitesse sous l'eau, pelle qui transforme la terre en boue et la poudre de béton en béton, houe qui laboure une terre hydratée, Apnée et Agilité aquatique intégrées ; armure complète : Puissance de conduit dans l'eau.
-- Les bonus intégrés ne s'additionnent pas aux enchantements : le plus haut niveau l'emporte.
+### Netherite (fire) and Oceanite (water) gear
+- **Netherite**: built-in Fire Aspect on weapons, **autosmelt** on tools, built-in Fire Protection on armor. Full set: immune to flames, greatly reduced lava damage, swim in lava.
+- **Oceanite**: weapons slow and extinguish the target (+20% damage while wet), full mining speed underwater, the shovel turns dirt into mud and concrete powder into concrete, the hoe tills already-hydrated farmland, built-in Respiration and Depth Strider. Full set: Conduit Power in water.
+- Built-in bonuses never stack with enchantments: the highest level wins.
 
-Détail complet : [docs/effets-equipement.md](docs/effets-equipement.md).
+Full details (in French): [docs/effets-equipement.md](docs/effets-equipement.md).
 
-### Rééquilibrages vanilla
-- **Raccommodage (Mending)** : n'existe plus en livre (table d'enchantement, butin, bibliothécaires qui vendent Solidité III à la place). On l'obtient en combinant un objet avec une **étoile du Nether** à l'enclume.
-- **Enclume** : plus de « Trop cher ! » pour les simples réparations.
-- **Outils** : durabilité revue (fer 1000, or 500, cuivre 250) ; les outils en or récoltent comme le fer.
-- **Élytres** : inutilisables 30 s quand elles sont mouillées (eau ou pluie).
-- **Nether** : le bois de l'Overworld posé dans le Nether prend feu.
-- **Monstres** : zombies et zoglins empoisonnent, araignées donnent la nausée (et certaines tissent des toiles), cubes de magma enflamment, Zombie Nautilus empoisonne.
+### Vanilla rebalancing
+- **Mending** no longer exists as a book (enchanting table, loot, librarians sell Unbreaking III instead). Get it by combining an item with a **Nether Star** in an anvil.
+- **Anvil**: no more "Too Expensive!" for plain repairs.
+- **Tools**: reworked durability (iron 1000, gold 500, copper 250); gold tools harvest like iron.
+- **Elytra**: unusable for 30 s when wet (water or rain).
+- **Nether**: Overworld wood placed in the Nether catches fire (disable with `/gamerule betterbalance:nether_wood_burning false`).
+- **Mobs**: zombies and zoglins poison, spiders cause nausea (and some spin cobwebs), magma cubes set you on fire, Zombie Nautilus poisons.
 
 ## Branches
 
-| Branche | Minecraft |
+| Branch | Minecraft |
 |---|---|
-| [`mc-26.3`](../../tree/mc-26.3) | 26.3 (version principale) |
+| [`mc-26.3`](../../tree/mc-26.3) | 26.3 (main version) |
 | [`mc-1.21.11`](../../tree/mc-1.21.11) | 1.21.11 |
 
-## Compiler
+## Building
 
 ```
 ./gradlew build
 ```
 
-Le jar est dans `build/libs/betterbalance-<version>+1.21.11.jar` (ignorer le jar `-sources`).
+The mod jar is `build/libs/betterbalance-<version>+1.21.11.jar` (ignore the `-sources` jar).
 
-## Licence
+## License
 
 [GPL-3.0](LICENSE)

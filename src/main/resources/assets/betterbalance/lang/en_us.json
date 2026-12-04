@@ -28,5 +28,8 @@
   "tooltip.betterbalance.drenching": "Drenching",
   "tooltip.betterbalance.lava_swimming": "Lava Swimming",
   "tooltip.betterbalance.full_set": "With full set:",
-  "tooltip.betterbalance.when_wet": "When wet:"
+  "tooltip.betterbalance.when_wet": "When wet:",
+
+  "gamerule.betterbalance.nether_wood_burning": "Overworld wood burns in the Nether",
+  "gamerule.betterbalance.nether_wood_burning.description": "Whether Overworld wood, planks and leaves placed in the Nether catch fire."
 }

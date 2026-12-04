@@ -28,5 +28,8 @@
   "tooltip.betterbalance.drenching": "Détrempe",
   "tooltip.betterbalance.lava_swimming": "Nage dans la lave",
   "tooltip.betterbalance.full_set": "Armure complète :",
-  "tooltip.betterbalance.when_wet": "Quand mouillé :"
+  "tooltip.betterbalance.when_wet": "Quand mouillé :",
+
+  "gamerule.betterbalance.nether_wood_burning": "Le bois de la surface brûle dans le Nether",
+  "gamerule.betterbalance.nether_wood_burning.description": "Indique si le bois, les planches et les feuilles de la surface posés dans le Nether prennent feu."
 }
