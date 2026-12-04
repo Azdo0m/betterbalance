@@ -49,5 +49,19 @@ public class ModArmor {
             new Item.Properties().humanoidArmor(ModArmorMaterial.OCEANITE, ArmorType.BOOTS)
                     .durability(ArmorType.BOOTS.getDurability(ModArmorMaterial.BASE_DURABILITY))
     );
+
+    //HORSE ARMOR
+    public static final Item OCEANITE_HORSE_ARMOR = register(
+            "armor/oceanite_horse_armor",
+            Item::new,
+            new Item.Properties().horseArmor(ModArmorMaterial.OCEANITE)
+    );
+
+    //NAUTILUS ARMOR
+    public static final Item OCEANITE_NAUTILUS_ARMOR = register(
+            "armor/oceanite_nautilus_armor",
+            Item::new,
+            new Item.Properties().nautilusArmor(ModArmorMaterial.OCEANITE)
+    );
 }
 

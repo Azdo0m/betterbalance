@@ -16,12 +16,12 @@ public abstract class FluidMovementMixin {
 
     @Unique private static final double OCEANITE_SPEAR_THRUST = 0.035D;
 
-    // Armure complete en netherite : dans la lave, on se deplace avec la physique de l'eau
+    // Armure complete en netherite (ou armure de monture en netherite) : dans la lave, physique de l'eau
     @ModifyExpressionValue(method = "travelInFluid",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isInWater()Z"))
     private boolean betterbalance$swimInLava(boolean inWater) {
         LivingEntity self = (LivingEntity) (Object) this;
-        return inWater || (self.isInLava() && ModEquipment.hasFullNetherite(self));
+        return inWater || (self.isInLava() && ModEquipment.hasNetheriteFireProtection(self));
     }
 
     // Lance en Oceanite : propulsion vers l'avant pendant la charge sous l'eau

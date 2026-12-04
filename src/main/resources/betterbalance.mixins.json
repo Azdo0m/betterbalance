@@ -27,7 +27,10 @@
 		"effects.UnderwaterMiningMixin",
 		"effects.EquipmentDamageMixin",
 		"effects.FluidMovementMixin",
-		"effects.OceaniteSpearMixin"
+		"effects.OceaniteSpearMixin",
+		"effects.MountNautilusMixin",
+		"effects.NautilusLavaBreathingMixin",
+		"effects.MountHorseMixin"
 	],
 	"client": [
 		"client.LavaFogMixin"

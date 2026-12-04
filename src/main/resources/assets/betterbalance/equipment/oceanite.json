@@ -1,5 +1,10 @@
 {
   "layers": {
+    "horse_body": [
+      {
+        "texture": "betterbalance:oceanite"
+      }
+    ],
     "humanoid": [
       {
         "texture": "betterbalance:oceanite"
@@ -8,6 +13,11 @@
     "humanoid_leggings": [
       {
         "texture": "betterbalance:oceanite_leggings"
+      }
+    ],
+    "nautilus_body": [
+      {
+        "texture": "betterbalance:oceanite"
       }
     ]
   }

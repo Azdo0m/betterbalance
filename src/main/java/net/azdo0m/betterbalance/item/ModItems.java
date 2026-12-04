@@ -55,7 +55,8 @@ public class ModItems {
                             slotIcon("chestplate"), slotIcon("pickaxe"),
                             slotIcon("leggings"), slotIcon("axe"),
                             slotIcon("boots"), slotIcon("hoe"),
-                            slotIcon("shovel"), slotIcon("spear")
+                            slotIcon("shovel"), slotIcon("spear"),
+                            slotIcon("horse_armor"), slotIcon("nautilus_armor")
                     ),
                     List.of(slotIcon("ingot")),
                     properties

@@ -5,6 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -34,8 +35,21 @@ public final class VirtualEnchantments {
             Map.entry(Items.NETHERITE_BOOTS, Map.of(Enchantments.FIRE_PROTECTION, 1)),
             // Oceanite : eau
             Map.entry(ModArmor.OCEANITE_HELMET, Map.of(Enchantments.RESPIRATION, 1)),
-            Map.entry(ModArmor.OCEANITE_BOOTS, Map.of(Enchantments.DEPTH_STRIDER, 1))
+            Map.entry(ModArmor.OCEANITE_BOOTS, Map.of(Enchantments.DEPTH_STRIDER, 1)),
+            // Armures de monture
+            Map.entry(Items.NETHERITE_HORSE_ARMOR, Map.of(Enchantments.SOUL_SPEED, 1)),
+            Map.entry(ModArmor.OCEANITE_HORSE_ARMOR, Map.of(Enchantments.DEPTH_STRIDER, 1))
     );
+
+    /**
+     * Les enchantements de bottes (Vitesse des ames, Agilite aquatique) ne s'appliquent qu'aux pieds :
+     * sur une armure de monture (emplacement corps), on les applique comme si elle etait portee aux pieds.
+     */
+    public static final EquipmentSlot MOUNT_EFFECT_SLOT = EquipmentSlot.FEET;
+
+    public static boolean isMountArmorWithVirtual(ItemStack stack, EquipmentSlot slot) {
+        return slot == EquipmentSlot.BODY && hasAny(stack) && ModEquipment.MOUNT_ARMOR.contains(stack.getItem());
+    }
 
     // Registres du serveur en cours, pour les appels vanilla qui n'ont aucun contexte de monde
     @Nullable

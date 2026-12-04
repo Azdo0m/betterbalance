@@ -29,6 +29,8 @@ public final class EquipmentTooltips {
     private static final String P = "tooltip.betterbalance.";
     // Doit correspondre a OCEANITE_WET_MULTIPLIER dans EquipmentDamageMixin
     private static final String WET_BONUS_PERCENT = "20";
+    // Doit correspondre a SPEED_BONUS (MountHorseMixin) et OCEANITE_SWIM_MULTIPLIER (MountNautilusMixin)
+    private static final String MOUNT_SPEED_BONUS_PERCENT = "20";
 
     private static final Set<Item> NETHERITE_ARMOR = Set.of(
             Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS, Items.NETHERITE_BOOTS);
@@ -46,7 +48,11 @@ public final class EquipmentTooltips {
             Map.entry(ModOceanite.OCEANITE_AXE, List.of("aqua_affinity", "drenching")),
             Map.entry(ModOceanite.OCEANITE_SHOVEL, List.of("aqua_affinity", "drenching")),
             Map.entry(ModOceanite.OCEANITE_HOE, List.of("aqua_affinity", "drenching")),
-            Map.entry(ModOceanite.OCEANITE_PICKAXE, List.of("aqua_affinity"))
+            Map.entry(ModOceanite.OCEANITE_PICKAXE, List.of("aqua_affinity")),
+            // Armures de monture (une cle avec un point est une traduction vanilla)
+            Map.entry(Items.NETHERITE_HORSE_ARMOR, List.of("effect.minecraft.fire_resistance", "lava_swimming")),
+            Map.entry(Items.NETHERITE_NAUTILUS_ARMOR, List.of("effect.minecraft.fire_resistance", "lava_swimming", "boiling_dash")),
+            Map.entry(ModArmor.OCEANITE_NAUTILUS_ARMOR, List.of("empowered_dash"))
     );
 
     public static void register() {
@@ -59,9 +65,9 @@ public final class EquipmentTooltips {
                 if (realLevel(stack, key) < level) grey.add(enchantmentName(key, level));
             });
             for (String ability : ABILITIES.getOrDefault(item, List.of())) {
-                grey.add(ability.equals("aqua_affinity")
-                        ? Component.translatable("enchantment.minecraft.aqua_affinity").withStyle(ChatFormatting.GRAY)
-                        : Component.translatable(P + ability).withStyle(ChatFormatting.GRAY));
+                String key = ability.equals("aqua_affinity") ? "enchantment.minecraft.aqua_affinity"
+                        : ability.contains(".") ? ability : P + ability;
+                grey.add(Component.translatable(key).withStyle(ChatFormatting.GRAY));
             }
             if (!grey.isEmpty()) lines.addAll(Math.min(1, lines.size()), grey);
 
@@ -74,8 +80,19 @@ public final class EquipmentTooltips {
                 // Meme format qu'un attribut vanilla : "+20% Degats d'attaque"
                 addSection(lines, "when_wet", Component.translatable("attribute.modifier.plus.1",
                         WET_BONUS_PERCENT, Component.translatable("attribute.name.attack_damage")));
+            } else if (item == Items.NETHERITE_HORSE_ARMOR) {
+                addSection(lines, "desert_or_badlands", speedBonus());
+            } else if (item == ModArmor.OCEANITE_HORSE_ARMOR) {
+                addSection(lines, "rain_or_swamp", speedBonus());
+            } else if (item == ModArmor.OCEANITE_NAUTILUS_ARMOR) {
+                addSection(lines, "in_water", Component.translatable("effect.minecraft.regeneration"), speedBonus());
             }
         });
+    }
+
+    private static Component speedBonus() {
+        return Component.translatable("attribute.modifier.plus.1",
+                MOUNT_SPEED_BONUS_PERCENT, Component.translatable("attribute.name.movement_speed"));
     }
 
     private static int realLevel(ItemStack stack, ResourceKey<Enchantment> key) {

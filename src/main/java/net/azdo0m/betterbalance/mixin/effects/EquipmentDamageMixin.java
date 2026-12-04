@@ -21,20 +21,20 @@ public abstract class EquipmentDamageMixin {
     @Unique private static final float OCEANITE_WET_MULTIPLIER = 1.20F;      // +20 % si l'attaquant est mouille
     @Unique private static final int OCEANITE_SLOWNESS_TICKS = 40;           // 2 s
 
-    // Armure complete en netherite : immunite aux flammes
+    // Armure complete en netherite (ou armure de monture en netherite) : immunite aux flammes
     @Inject(method = "hurtServer", at = @At("HEAD"), cancellable = true)
     private void betterbalance$netheriteFireImmunity(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if ((source.is(DamageTypes.IN_FIRE) || source.is(DamageTypes.ON_FIRE)
                 || source.is(DamageTypes.CAMPFIRE) || source.is(DamageTypes.HOT_FLOOR))
-                && ModEquipment.hasFullNetherite((LivingEntity) (Object) this)) {
+                && ModEquipment.hasNetheriteFireProtection((LivingEntity) (Object) this)) {
             cir.setReturnValue(false);
         }
     }
 
     @ModifyVariable(method = "hurtServer", at = @At("HEAD"), argsOnly = true)
     private float betterbalance$modifyDamage(float amount, ServerLevel level, DamageSource source) {
-        // Armure complete en netherite : lave fortement reduite
-        if (source.is(DamageTypes.LAVA) && ModEquipment.hasFullNetherite((LivingEntity) (Object) this)) {
+        // Armure complete en netherite (ou armure de monture en netherite) : lave fortement reduite
+        if (source.is(DamageTypes.LAVA) && ModEquipment.hasNetheriteFireProtection((LivingEntity) (Object) this)) {
             amount *= NETHERITE_LAVA_MULTIPLIER;
         }
         // Epee / hache en Oceanite : bonus si l'attaquant est sous la pluie ou dans l'eau
