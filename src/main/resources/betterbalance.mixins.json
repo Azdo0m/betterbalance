@@ -6,7 +6,6 @@
 		"ExampleMixin",
 
 		"anvil.AnvilLimitMixin",
-		"anvil.AnvilScreenMixin",
 		"anvil.AnvilWitherMixin",
 
 		"entities.ZombieMixin",
@@ -20,7 +19,6 @@
 
 		"logic.EnchantmentHelperMixin",
 		"logic.NetherWoodBurnMixin",
-		"logic.BeaconScreenMixin",
 
 		"effects.VirtualEnchantmentMixin",
 		"effects.ToolDropsMixin",
@@ -31,9 +29,6 @@
 		"effects.MountNautilusMixin",
 		"effects.NautilusLavaBreathingMixin",
 		"effects.MountHorseMixin"
-	],
-	"client": [
-		"client.LavaFogMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

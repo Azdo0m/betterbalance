@@ -1,6 +1,5 @@
-package net.azdo0m.betterbalance;
+package net.azdo0m.betterbalance.client;
 
-import net.azdo0m.betterbalance.effects.EquipmentTooltips;
 import net.fabricmc.api.ClientModInitializer;
 
 public class BetterBalanceClient implements ClientModInitializer {

@@ -10,6 +10,19 @@ base {
 	archivesName = project.archives_base_name
 }
 
+loom {
+	// Code client (ecrans, infobulles, rendu) dans src/client : le code commun ne peut pas l'utiliser,
+	// sinon la compilation echoue au lieu de faire planter le serveur dedie.
+	splitEnvironmentSourceSets()
+
+	mods {
+		"betterbalance" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because

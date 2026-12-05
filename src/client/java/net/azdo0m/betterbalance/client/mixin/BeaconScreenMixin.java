@@ -1,4 +1,4 @@
-package net.azdo0m.betterbalance.mixin.logic;
+package net.azdo0m.betterbalance.client.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

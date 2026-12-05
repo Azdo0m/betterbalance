@@ -1,4 +1,4 @@
-package net.azdo0m.betterbalance.mixin.anvil;
+package net.azdo0m.betterbalance.client.mixin;
 
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;

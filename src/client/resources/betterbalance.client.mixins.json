@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "net.azdo0m.betterbalance.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AnvilScreenMixin",
+		"BeaconScreenMixin",
+		"LavaFogMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

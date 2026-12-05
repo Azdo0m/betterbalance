@@ -22,11 +22,15 @@
 			"net.azdo0m.betterbalance.BetterBalanceDataGenerator"
 		],
 		"client": [
-			"net.azdo0m.betterbalance.BetterBalanceClient"
+			"net.azdo0m.betterbalance.client.BetterBalanceClient"
 		]
 	},
 	"mixins": [
-		"betterbalance.mixins.json"
+		"betterbalance.mixins.json",
+		{
+			"config": "betterbalance.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
