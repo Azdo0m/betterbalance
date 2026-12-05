@@ -1,4 +1,4 @@
-package net.azdo0m.betterbalance.mixin.logic;
+package net.azdo0m.betterbalance.client.mixin;
 
 import net.azdo0m.betterbalance.item.ModItems;
 import net.minecraft.client.gui.GuiGraphics;

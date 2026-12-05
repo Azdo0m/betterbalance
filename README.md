@@ -38,6 +38,19 @@ The mod is needed on **both the client and the server**.
 
 ## Features at a glance
 
+### ⚖️ Vanilla rebalancing → [full details](docs/vanilla-changes.md)
+
+- **Mending** can no longer be found or bought (enchanting table, loot, trial chambers; librarians sell **Unbreaking III** instead). Get it by combining an item with a **Nether Star** in an anvil (40 levels).
+- **Anvil**: no more "Too Expensive!" for plain repairs and renaming.
+- **Tools**: durability iron **1000** (was 250), gold **500** (was 32), copper **250** (was 190); **gold tools harvest like iron**.
+- **Elytra**: can't glide while wet (water or rain), 30 s cooldown.
+- **Nether**: Overworld wood placed in the Nether catches fire (`/gamerule betterbalance:nether_wood_burning false` to disable).
+- **Mobs**: zombies and zoglins poison, spiders cause nausea (40% leave cobwebs when they die), magma cubes set you on fire, the Zombie Nautilus poisons.
+
+### 🐴 Enchantable mount armor → [full details](docs/gear-effects.md#enchanting-mount-armor)
+
+- **Every** horse and nautilus armor can be enchanted (table and books): Protection (all types) and Thorns; horse armor also takes Feather Falling, Depth Strider, Soul Speed and Frost Walker.
+
 ### 🌊 Oceanite — a new ocean material → [full details](docs/oceanite.md)
 
 - **Oceanite Ingot**, **Block of Oceanite**, **Oceanite Upgrade Smithing Template**.
@@ -60,26 +73,13 @@ The mod is needed on **both the client and the server**.
 
 Built-in bonuses work like enchantments but **never stack** with real ones: the highest level wins.
 
-### 🐴 Enchantable mount armor → [full details](docs/gear-effects.md#enchanting-mount-armor)
-
-- **Every** horse and nautilus armor can be enchanted (table and books): Protection (all types) and Thorns; horse armor also takes Feather Falling, Depth Strider, Soul Speed and Frost Walker.
-
-### ⚖️ Vanilla rebalancing → [full details](docs/vanilla-changes.md)
-
-- **Mending** can no longer be found or bought (enchanting table, loot, trial chambers; librarians sell **Unbreaking III** instead). Get it by combining an item with a **Nether Star** in an anvil (40 levels).
-- **Anvil**: no more "Too Expensive!" for plain repairs and renaming.
-- **Tools**: durability iron **1000** (was 250), gold **500** (was 32), copper **250** (was 190); **gold tools harvest like iron**.
-- **Elytra**: can't glide while wet (water or rain), 30 s cooldown.
-- **Nether**: Overworld wood placed in the Nether catches fire (`/gamerule betterbalance:nether_wood_burning false` to disable).
-- **Mobs**: zombies and zoglins poison, spiders cause nausea (40% leave cobwebs when they die), magma cubes set you on fire, the Zombie Nautilus poisons.
-
 ## Detailed documentation
 
 | Page | Content |
 |---|---|
+| [docs/vanilla-changes.md](docs/vanilla-changes.md) | Mending, anvil, tools, elytra, Nether, mobs, game rules, overridden vanilla data |
 | [docs/oceanite.md](docs/oceanite.md) | Items, IDs, how to get Oceanite, recipes, every stat |
 | [docs/gear-effects.md](docs/gear-effects.md) | Every netherite and Oceanite effect, mount armor, enchanting mount armor, tooltips |
-| [docs/vanilla-changes.md](docs/vanilla-changes.md) | Mending, anvil, tools, elytra, Nether, mobs, game rules, overridden vanilla data |
 | [docs/effets-equipement.md](docs/effets-equipement.md) | Gear effects in French, with where each value is set in the code |
 
 ## Branches

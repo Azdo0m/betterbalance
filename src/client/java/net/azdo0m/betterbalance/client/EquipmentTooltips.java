@@ -1,5 +1,7 @@
-package net.azdo0m.betterbalance.effects;
+package net.azdo0m.betterbalance.client;
 
+import net.azdo0m.betterbalance.effects.ModEquipment;
+import net.azdo0m.betterbalance.effects.VirtualEnchantments;
 import net.azdo0m.betterbalance.item.ModArmor;
 import net.azdo0m.betterbalance.item.ModOceanite;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;

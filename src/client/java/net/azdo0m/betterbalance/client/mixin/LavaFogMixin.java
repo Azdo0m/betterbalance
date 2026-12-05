@@ -1,4 +1,4 @@
-package net.azdo0m.betterbalance.mixin.client;
+package net.azdo0m.betterbalance.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.azdo0m.betterbalance.effects.ModEquipment;
