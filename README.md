@@ -7,7 +7,7 @@ A <b>Fabric</b> mod for Minecraft Java Edition that rebalances several vanilla m
 gives netherite a fire identity and adds a new water material: <b>Oceanite</b>.
 </p>
 
-> This branch targets **Minecraft 26.3**. The Minecraft 1.21.11 version lives on the [`mc-1.21.11`](../../tree/mc-1.21.11) branch. Both versions have the same features.
+> This branch targets **Minecraft 26.4**. The Minecraft 1.21.11 version lives on the [`mc-1.21.11`](../../tree/mc-1.21.11) branch. Both versions have the same features.
 
 ## Contents
 
@@ -23,17 +23,17 @@ gives netherite a fire identity and adds a new water material: <b>Oceanite</b>.
 
 | | Version |
 |---|---|
-| Minecraft | 26.3 |
+| Minecraft | 26.4 |
 | Fabric Loader | ≥ 0.20.1 |
-| [Fabric API](https://modrinth.com/mod/fabric-api) | 0.167.0+26.3 or newer for 26.3 |
+| [Fabric API](https://modrinth.com/mod/fabric-api) | 0.169.2+26.4 or newer for 26.4 |
 | Java | 25 (bundled with the Minecraft launcher) |
 
 The mod is needed on **both the client and the server**.
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.3.
-2. Download `betterbalance-<version>+26.3.jar` from the [Releases](../../releases) page (pick the **26.3** release).
+1. Install [Fabric Loader](https://fabricmc.net/use/) for Minecraft 26.4.
+2. Download `betterbalance-<version>+26.4.jar` from the [Releases](../../releases) page (pick the **26.4** release).
 3. Put the jar and [Fabric API](https://modrinth.com/mod/fabric-api) in your `mods/` folder.
 
 ## Features at a glance
@@ -97,7 +97,7 @@ Built-in bonuses work like enchantments but **never stack** with real ones: the 
 
 A **JDK 25** must be installed: Gradle picks it up automatically thanks to `gradle/gradle-daemon-jvm.properties`.
 
-The mod jar is `build/libs/betterbalance-<version>+26.3.jar` (ignore the `-sources` jar).
+The mod jar is `build/libs/betterbalance-<version>+26.4.jar` (ignore the `-sources` jar).
 
 `./gradlew runClient` / `./gradlew runServer` start the game with the mod (in `run/`).
 

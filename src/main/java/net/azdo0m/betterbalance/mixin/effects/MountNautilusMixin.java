@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.azdo0m.betterbalance.effects.ModEquipment;
 import net.azdo0m.betterbalance.item.ModArmor;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -115,7 +115,7 @@ public abstract class MountNautilusMixin {
             Vec3 away = target.position().subtract(self.position()).normalize();
             target.push(away.x * BOILING_DASH_PUSH, 0.3D, away.z * BOILING_DASH_PUSH);
             target.hurtServer(level, source, BOILING_DASH_DAMAGE);
-            level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
+            level.sendParticles(BubbleColumnUpParticleOptions.HALF_POP, target.getX(), target.getY() + target.getBbHeight() / 2, target.getZ(),
                     20, 0.4D, 0.4D, 0.4D, 0.1D);
             level.playSound(null, target.getX(), target.getY(), target.getZ(), SoundEvents.LAVA_EXTINGUISH, SoundSource.NEUTRAL, 0.8F, 1.2F);
         }
